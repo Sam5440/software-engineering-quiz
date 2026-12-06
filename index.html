@@ -206,7 +206,12 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
 .qstate{margin-left:auto;display:flex;align-items:center;gap:6px}
 .qtext{font-size:15px;line-height:1.75;font-weight:500;letter-spacing:-.005em;word-break:break-word}
 .qmedia{margin-top:12px;display:flex;flex-direction:column;gap:10px}
-.qmedia img{max-width:100%;width:auto;max-height:420px;object-fit:contain;border-radius:8px;border:1px solid hsl(var(--border));background:#fff}
+.qmedia img{max-width:100%;width:auto;max-height:420px;object-fit:contain;border-radius:8px;border:1px solid hsl(var(--border));background:#fff;cursor:zoom-in}
+.qmedia img:hover{border-color:hsl(var(--border-strong))}
+.imgview{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:hsl(224 40% 6%/.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:20px}
+.imgview.on{display:flex}
+.imgview img{max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:10px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.imgview-hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:#fff;opacity:.8;background:rgba(0,0,0,.45);padding:5px 12px;border-radius:999px}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .qopt{
   display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
@@ -315,7 +320,7 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
       <div class="logo">SE</div>
       <div>
         <div class="brand-t">软件工程题库</div>
-        <div class="brand-s" id="brand-sub">95 题 · 6 个章节 · 单选 / 判断 / 简答</div>
+        <div class="brand-s" id="brand-sub">152 题 · 9 个章节 · 单选 / 判断 / 简答</div>
       </div>
     </div>
     <div class="topbar-sp"></div>
@@ -325,7 +330,7 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
     </nav>
     <div class="tb-progress">
       <div class="bar"><i id="top-progress" style="width:0%"></i></div>
-      <span id="top-progress-txt">0 / 95</span>
+      <span id="top-progress-txt">0 / 152</span>
     </div>
     <button class="btn btn-outline" id="btn-mode" title="切换 答题 / 背题">答题模式</button>
     <button class="btn btn-outline btn-icon" id="btn-theme" title="切换深浅色">
@@ -365,7 +370,7 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
     <div class="card side-card">
       <div class="side-h">操作</div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <a class="btn btn-primary" href="knowledge.html" style="text-decoration:none" title="零基础速通 · 覆盖全部 95 题考点">
+        <a class="btn btn-primary" href="knowledge.html" style="text-decoration:none" title="零基础速通 · 覆盖全部 152 题考点">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           知识点汇总
         </a>
@@ -392,7 +397,7 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
         <span class="pill" id="order-random" data-active="0">乱序练习</span>
         <span class="pill" id="wrong-include-fixed" data-active="0" style="display:none" title="错题本默认只显示尚未订正的题">含已订正</span>
         <span style="flex:1"></span>
-        <span class="hint" id="result-hint">共 95 题</span>
+        <span class="hint" id="result-hint">共 152 题</span>
       </div>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -402,7 +407,7 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
 
 <div class="dock">
   <div class="dock-in">
-    <span class="dock-txt" id="dock-txt">已作答 0 / 95</span>
+    <span class="dock-txt" id="dock-txt">已作答 0 / 152</span>
     <div class="bar"><i id="dock-progress" style="width:0%"></i></div>
     <span class="dock-txt" id="dock-acc">正确率 —</span>
     <button class="btn btn-outline btn-sm" id="btn-jump-next">下一道未作答</button>
@@ -1223,6 +1228,25 @@ paintSaveState();
   toast('已定位到第 ' + qid + ' 题');
 })();
 
+</script>
+<div class="imgview" id="imgview" role="dialog" aria-label="查看大图">
+  <img alt="题目配图大图">
+  <div class="imgview-hint">点击任意处或按 Esc 关闭</div>
+</div>
+<script>
+/* 题干/答案配图：点击放大，便于看清流程图、类图等细节 */
+(function(){
+  const box = document.getElementById('imgview');
+  if(!box) return;
+  const big = box.querySelector('img');
+  const close = () => { box.classList.remove('on'); big.removeAttribute('src'); };
+  document.addEventListener('click', e => {
+    const im = e.target.closest('.qmedia img');
+    if(im){ big.src = im.src; big.alt = im.alt || '题目配图'; box.classList.add('on'); return; }
+    if(box.classList.contains('on')) close();
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+})();
 </script>
 </body>
 </html>

@@ -296,7 +296,7 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
       <div class="logo">SE</div>
       <div>
         <div class="brand-t">软件工程 · 知识点汇总</div>
-        <div class="brand-s">零基础速通 · 覆盖全部 95 题考点</div>
+        <div class="brand-s">零基础速通 · 覆盖全部 152 题考点</div>
       </div>
     </div>
     <div class="sp"></div>
@@ -344,9 +344,9 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
       <p>这份材料按「从零到能做题」的顺序编排：先讲清概念是什么、为什么这样设计，再点出考试怎么考、容易错在哪。每一节末尾都挂着对应的题号，读完可以直接跳过去验证。</p>
       <div class="hero-stats">
         <div class="hstat"><div class="v">14</div><div class="k">知识板块</div></div>
-        <div class="hstat"><div class="v">95</div><div class="k">覆盖题目</div></div>
+        <div class="hstat"><div class="v">152</div><div class="k">覆盖题目</div></div>
         <div class="hstat"><div class="v">26</div><div class="k">判断题陷阱</div></div>
-        <div class="hstat"><div class="v">20</div><div class="k">简答模板</div></div>
+        <div class="hstat"><div class="v">42</div><div class="k">简答/资料题</div></div>
       </div>
       <div class="howto">
         <b>怎么用：</b>第一遍按顺序读，遇到「一句话记住」就停下来复述一遍；第二遍只看橙色「一句话记住」和红色「易错」框；考前把第 14 节判断题陷阱表过一遍。每个板块右下角的编号可以点，直接跳到题库里那道题。
@@ -436,6 +436,63 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <h3>1.6 为什么要发展软件产业</h3>
         <p>这是简答题常考的观点题（见第 13 节模板），核心逻辑是四条：软件是数字经济的核心基础；自主可控关系到网络安全；产业附加值高、带动就业；国家在人才、政策、知识产权上持续投入形成生态。</p>
 
+        <h3>1.7 软件开发要解决的四个问题</h3>
+        <p>软件工程不只是"写代码"，它要同时回答四件事，简答题经常直接问"软件开发需要解决哪些问题"：</p>
+        <ol class="tight">
+          <li><b>开发过程</b>：按什么流程和阶段推进——即选择软件过程模型。</li>
+          <li><b>开发方法</b>：用什么技术途径进行分析、设计与实现——结构化方法或面向对象方法。</li>
+          <li><b>开发管理</b>：进度、成本、人员、风险与配置怎么管。</li>
+          <li><b>质量保证</b>：靠什么手段保证质量——评审、测试、度量、规范。</li>
+        </ol>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>过程、方法、管理、质量——四件事缺一不可。</p>
+        </div>
+
+        <h3>1.8 软件工程的八条原则</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>原则</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td data-th="原则"><b>抽象和建模</b></td><td data-th="含义">忽略细节，用模型刻画问题本质</td></tr>
+              <tr><td data-th="原则"><b>模块化</b></td><td data-th="含义">把系统分解为职责单一、边界清晰的模块</td></tr>
+              <tr><td data-th="原则"><b>软件重用</b></td><td data-th="含义">复用成熟构件、框架与设计，避免重复开发</td></tr>
+              <tr><td data-th="原则"><b>信息隐藏</b></td><td data-th="含义">模块只暴露必要接口，内部实现对外不可见</td></tr>
+              <tr><td data-th="原则"><b>关注点分离</b></td><td data-th="含义">不同关注点由不同部分处理，降低耦合</td></tr>
+              <tr><td data-th="原则"><b>分而治之</b></td><td data-th="含义">把复杂问题分解为若干可独立解决的子问题</td></tr>
+              <tr><td data-th="原则"><b>双向追踪</b></td><td data-th="含义">需求、设计、代码、测试之间可正向与反向追溯</td></tr>
+              <tr><td data-th="原则"><b>工具辅助</b></td><td data-th="含义">用 CASE 工具、编译器、测试与配置管理工具支撑开发</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>抽象建模、模块化、重用、信息隐藏、关注点分离、分而治之、双向追踪、工具辅助。</p>
+        </div>
+
+        <h3>1.9 程序质量保证与代码质量分析</h3>
+        <p><b>程序质量保证的四种做法：</b>遵循编码风格、采用程序设计方法学、开展代码重用、进行结对编程。</p>
+        <p><b>代码质量分析的三种常用方法：</b>人工审查（走查、评审）、自动化分析（静态检查工具）、程序测试。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「程序质量保证方法」问的是<b>开发时怎么保证质量</b>；「代码质量分析方法」问的是<b>写完之后怎么检查</b>。两组词不要混着答。</p>
+        </div>
+
+        <h3>1.10 群体化软件开发方法</h3>
+        <p>六个特点：软件开发边界开放；互联网大众自由参与；利用海量的大众资源；共享源程序代码；兼顾软件创作和生产；依托互联网平台。</p>
+        <div class="note">
+          <div class="lbl">别混</div>
+          <p>它和"获取需求六方式"里的"群体化方法"不是一回事：后者指头脑风暴、JAD 这类收集需求的手段；这里指的是一种开放协作的<b>开发模式</b>。</p>
+        </div>
+
+        <h3>1.11 软件质量特性与三种倾向</h3>
+        <p>四个最常考的质量特性：<b>正确性</b>（满足规格说明、完成用户业务目标的程度，考得最多）、<b>可靠性</b>（规定条件下无故障运行）、<b>完整性</b>（功能与数据不被非授权删改）、<b>移植性</b>（换环境后仍能工作）。</p>
+        <p>McCall 模型把用户视角分为<b>产品运行、产品修改、产品转移</b>三种倾向；「产品可再用性」是质量特性，<b>不属于</b>这三种倾向。</p>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>运行、修改、转移是三种倾向；可再用性不在其中。</p>
+        </div>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -445,6 +502,14 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="69">69</button>
             <button class="qchip" data-q="85">85</button>
             <button class="qchip" data-q="93">93</button>
+            <button class="qchip" data-q="96">96</button>
+            <button class="qchip" data-q="97">97</button>
+            <button class="qchip" data-q="98">98</button>
+            <button class="qchip" data-q="103">103</button>
+            <button class="qchip" data-q="104">104</button>
+            <button class="qchip" data-q="105">105</button>
+            <button class="qchip" data-q="106">106</button>
+            <button class="qchip" data-q="107">107</button>
           </div>
         </div>
       </div>
@@ -544,6 +609,25 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
           <li><b>基于容器和镜像</b>：把应用和依赖打包成镜像，环境一致、可移植（当下主流）。</li>
         </ul>
 
+        <h3>2.5 生命周期阶段划分与软件工程管理</h3>
+        <p><b>阶段划分的基本原则：各阶段的任务尽可能相对独立。</b>每个阶段都要有明确的输入、输出和评审点，才能分工、控制和质量把关。常见的错误选项是"任务尽可能相关""时间上连续/相对独立"。</p>
+        <p>两个高频结论一起记：软件生存周期中<b>时间最长的是维护阶段</b>；软件工程管理是对整个<b>生存期</b>的活动管理，而不只是项目立项那一段。</p>
+
+        <h3>2.6 可行性研究</h3>
+        <p>系统定义明确之后、需求分析之前先做可行性研究，从三方面论证：<b>经济可行性、技术可行性、操作（运行）可行性</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>顺序是<b>可行性研究在前、需求分析在后</b>；可行性研究回答"值不值得做、能不能做"，需求分析才回答"要做什么"。</p>
+        </div>
+
+        <h3>2.7 软件部署的原则</h3>
+        <p>部署方式有四种（见 2.4），部署时要遵循三条原则：</p>
+        <ul class="tight">
+          <li><b>最小化原则</b>：只部署运行必需的内容，减少冗余与攻击面。</li>
+          <li><b>相关性原则</b>：按模块/服务之间的依赖关系组织部署，保证顺序与依赖一致。</li>
+          <li><b>适应性原则</b>：部署方案要能适应目标环境（操作系统、硬件、网络）的差异与变化。</li>
+        </ul>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -552,6 +636,11 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="73">73</button>
             <button class="qchip" data-q="89">89</button>
             <button class="qchip" data-q="90">90</button>
+            <button class="qchip" data-q="99">99</button>
+            <button class="qchip" data-q="100">100</button>
+            <button class="qchip" data-q="101">101</button>
+            <button class="qchip" data-q="102">102</button>
+            <button class="qchip" data-q="108">108</button>
           </div>
         </div>
       </div>
@@ -686,6 +775,24 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <h3>3.10 需求工具应具备的能力</h3>
         <p>好的需求分析工具应能保证需求的正确性，即验证需求的<b>一致性、完整性、现实性、有效性</b>——四个词要记住，判断题常考。</p>
 
+        <h3>3.11 需求工程的三个输出</h3>
+        <p>需求工程结束时交付的软件制品有三样：<b>软件需求模型</b>（DFD、用例图、类图等）、<b>软件需求文档</b>（需求规格说明书）、<b>软件原型</b>（用于验证和确认需求）。</p>
+
+        <h3>3.12 需求优先级怎么定</h3>
+        <ol class="tight">
+          <li>结合项目开发的具体约束，考虑不同需求的重要性，确定实现优先级。</li>
+          <li>确保在整个迭代开发中<b>有计划、有重点</b>地实现需求。</li>
+          <li>按照需求的<b>重要性</b>排序。</li>
+          <li>按照用户的<b>实际需要</b>排序。</li>
+        </ol>
+
+        <h3>3.13 需求文档撰写的六点要求</h3>
+        <p><b>遵循规范、图文并茂、完整表述、共同参与、语言简练、前后一致。</b></p>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>规范、图文、完整、参与、简练、一致——六个词各管一个毛病。</p>
+        </div>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -706,6 +813,13 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="71">71</button>
             <button class="qchip" data-q="81">81</button>
             <button class="qchip" data-q="94">94</button>
+            <button class="qchip" data-q="109">109</button>
+            <button class="qchip" data-q="110">110</button>
+            <button class="qchip" data-q="111">111</button>
+            <button class="qchip" data-q="112">112</button>
+            <button class="qchip" data-q="113">113</button>
+            <button class="qchip" data-q="114">114</button>
+            <button class="qchip" data-q="115">115</button>
           </div>
         </div>
       </div>
@@ -823,6 +937,13 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <p>一张状态图里：<b>初态只能有一个</b>，<b>终态可以没有，也可以有多个</b>。</p>
         <p>为什么？因为一个对象总得从某个确定的地方开始；但结束时可能有多种收场方式（正常完成、异常中止、超时退出等），所以终态可以多个。</p>
 
+        <h3>4.7 结构化分析的两个高频判断</h3>
+        <p>① 结构化分析的方法是一种<b>面向数据流</b>的分析方法（不是面向数据结构，也不是面向对象）。② DFD 的合法图符只有加工、数据流、数据存储、外部实体，<b>控制流不属于</b>——控制流是程序流程图里的概念。</p>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>SA 面向数据流；DFD 里没有"控制流"。</p>
+        </div>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -835,6 +956,8 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="57">57</button>
             <button class="qchip" data-q="58">58</button>
             <button class="qchip" data-q="59">59</button>
+            <button class="qchip" data-q="116">116</button>
+            <button class="qchip" data-q="117">117</button>
           </div>
         </div>
       </div>
@@ -940,6 +1063,13 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
           <p>「结构」<b>不是</b>面向对象程序设计的基本机制。别把"数据结构"或"程序结构"混进来。</p>
         </div>
 
+        <h3>5.9 类层次结构与继承形态</h3>
+        <p>只有<b>单重继承</b>（每个子类只有一个父类）时，类层次结构是一棵<b>树（树型）</b>；允许<b>多重继承</b>时才会出现网状（图状）结构。环型、星型都不是继承层次的标准叫法。</p>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>单重继承 → 树型；多重继承 → 网状。</p>
+        </div>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -954,6 +1084,9 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="45">45</button>
             <button class="qchip" data-q="46">46</button>
             <button class="qchip" data-q="87">87</button>
+            <button class="qchip" data-q="118">118</button>
+            <button class="qchip" data-q="119">119</button>
+            <button class="qchip" data-q="120">120</button>
           </div>
         </div>
       </div>
@@ -1148,6 +1281,14 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <h3>7.6 UML 应用在哪种开发方法</h3>
         <p>UML 主要应用于<b>基于对象的面向对象的方法</b>。不是结构化方法、不是原型化方法、不是数据流方法。</p>
 
+        <h3>7.7 三道新增大建模题的抓手</h3>
+        <p>题库新增了三道来自 SE123 的建模题，先记住每道题的"骨架"，细节画法见第 13 节模板：</p>
+        <ul class="tight">
+          <li><b>订单管理系统（类图）</b>：客户—订单—订单项—商品，订单再连支付记录与收货信息；标好多重性（客户 1—* 订单，订单 1—* 订单项，商品 1—* 订单项）。</li>
+          <li><b>教学管理系统（用例图 + E-R 图）</b>：参与者为学生、教师、教务管理员；E-R 实体为学生、课程、教师，"选课"联系带成绩属性。</li>
+          <li><b>复印机（状态图）</b>：关闭、待机、复印中、缺纸、卡纸；缺纸装纸、卡纸排障后都回到待机。</li>
+        </ul>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -1162,6 +1303,9 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="49">49</button>
             <button class="qchip" data-q="50">50</button>
             <button class="qchip" data-q="79">79</button>
+            <button class="qchip" data-q="122">122</button>
+            <button class="qchip" data-q="123">123</button>
+            <button class="qchip" data-q="124">124</button>
           </div>
         </div>
       </div>
@@ -1317,11 +1461,18 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <h3>9.2 体系结构风格</h3>
         <div class="cards">
           <div class="mini-card"><div class="t">分层</div><div class="d">上层调用下层，下层不依赖上层。最常用。</div></div>
+          <div class="mini-card"><div class="t">管道-过滤器</div><div class="d">数据流依次经过一串加工。适合批处理。</div></div>
+          <div class="mini-card"><div class="t">黑板</div><div class="d">多个知识源围绕共享数据（黑板）协作求解。适合问题求解、AI 系统。</div></div>
+          <div class="mini-card"><div class="t">MVC</div><div class="d">模型-视图-控制器分离。适合交互式应用。</div></div>
+          <div class="mini-card"><div class="t">SOA</div><div class="d">功能封装为可复用服务，通过接口编排。适合企业集成。</div></div>
+          <div class="mini-card"><div class="t">总线</div><div class="d">构件通过公共消息总线通信。适合松耦合、可插拔系统。</div></div>
           <div class="mini-card"><div class="t">C/S</div><div class="d">客户端/服务器。客户端装软件，交互强。</div></div>
           <div class="mini-card"><div class="t">B/S</div><div class="d">浏览器/服务器。免安装，易升级。</div></div>
-          <div class="mini-card"><div class="t">管道-过滤器</div><div class="d">数据流依次经过一串加工。适合批处理。</div></div>
           <div class="mini-card"><div class="t">事件驱动</div><div class="d">事件触发响应。适合 GUI、消息系统。</div></div>
-          <div class="mini-card"><div class="t">MVC</div><div class="d">模型-视图-控制器分离。适合交互式应用。</div></div>
+        </div>
+        <div class="note">
+          <div class="lbl">按"六种"作答</div>
+          <p>题目问"常用软件体系结构风格"时，标准答案是<b>分层、管道与过滤器、黑板、MVC、SOA、总线</b>。C/S、B/S 是具体的客户端-服务器形态，事件驱动是更泛的机制，可作补充。</p>
         </div>
 
         <h3>9.3 B/S 三层结构（简答万能模板）</h3>
@@ -1356,12 +1507,98 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
           <p>体系结构题 = <b>选型</b>（分层/B-S 三层）+ <b>画结构图</b> + <b>逐层说功能</b> + <b>给理由</b>。四样齐了就是满分答案，缺任何一样都扣分。</p>
         </div>
 
+        <h3>9.4 模块化设计：高内聚、低耦合</h3>
+        <p>结构化设计（SD）中，全面指导模块划分的最重要原则是<b>模块独立性</b>；模块独立性 = <b>高内聚 + 低耦合</b>，二者是它的两个方面。</p>
+        <ul class="tight">
+          <li><b>耦合</b>看模块<b>之间</b>：接口的复杂程度、调用方式、通过接口传递的信息，都会影响耦合。</li>
+          <li><b>内聚</b>看模块<b>内部</b>：模块内各元素结合得越紧密，内聚越高。</li>
+        </ul>
+        <p>常见耦合由弱到强：非直接耦合、数据耦合、标记耦合、控制耦合、外部耦合、公共耦合、内容耦合。常见内聚由强到弱：功能内聚、顺序内聚、通信内聚、过程内聚、时间内聚、逻辑内聚、偶然内聚。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「<b>模块内各元素间的紧密程度</b>」是<b>内聚</b>，对<b>耦合没有影响</b>。看到"模块之间"才是耦合。</p>
+        </div>
+
+        <h3>9.5 软件结构图与变换分析</h3>
+        <p><b>软件结构图</b>（模块结构图）用矩形表示模块、用连线表示<b>调用关系</b>：上层模块负责调度，下层模块完成具体加工，连线旁标注传递的数据/控制信息。这是概要设计的主要产出。</p>
+        <p>结构化设计以 <b>DFD</b> 为基础，自顶向下、逐步求精、模块化：</p>
+        <ul class="tight">
+          <li><b>变换分析</b>：在 DFD 上找出<b>变换中心</b>，把系统划为"输入—变换—输出"三部分，再映射成结构图。</li>
+          <li><b>事务分析</b>：DFD 存在<b>事务中心</b>（按事务类型分派）时，把结构图组织成"接收—分派—各事务处理"。</li>
+        </ul>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>结构图的连线是调用；从 DFD 导出结构图，关键是找变换中心（或事务中心）。</p>
+        </div>
+
+        <h3>9.6 详细设计：方法与工具</h3>
+        <p><b>详细设计的任务</b>：确定每个模块内部的<b>算法和数据结构</b>（不是确定模块功能——那是概要设计）。<b>主要方法</b>：结构化程序设计。</p>
+        <div class="tw">
+          <table>
+            <thead><tr><th>工具</th><th>用途</th><th>要点</th></tr></thead>
+            <tbody>
+              <tr><td data-th="工具">程序流程图</td><td data-th="用途">描述模块内部处理流程</td><td data-th="要点">箭头表示<b>控制流</b>；只使用三种基本控制结构时可以描述结构化程序</td></tr>
+              <tr><td data-th="工具">N-S 图（盒图）</td><td data-th="用途">结构化流程描述</td><td data-th="要点">描述的程序一定是结构化的</td></tr>
+              <tr><td data-th="工具">PAD 图</td><td data-th="用途">问题分析图</td><td data-th="要点">描述的程序一定是结构化的；<b>不属于</b>需求分析工具</td></tr>
+              <tr><td data-th="工具">PDL</td><td data-th="用途">伪代码/程序设计语言</td><td data-th="要点">介于自然语言与代码之间，便于转成程序</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>Jackson 方法</b>是面向<b>数据结构</b>的设计方法：从输入/输出的数据结构推导程序结构，JSP 用于<b>详细设计</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「程序流程图不能描述结构化程序」是<b>错的</b>——只要只用顺序、选择、循环三种结构就可以。另外，详细设计的主要方法是<b>结构化程序设计</b>，不是"结构化设计"（那是概要设计的方法）。</p>
+        </div>
+
+        <h3>9.7 用户界面元素</h3>
+        <p>四类元素：<b>静态元素</b>（标题、说明文字、图标）、<b>动态元素</b>（随数据变化的进度、图表、提示）、<b>用户输入元素</b>（文本框、下拉框、单选/复选框）、<b>用户命令元素</b>（按钮、菜单、快捷键）。</p>
+
+        <h3>9.8 构造设计类图的五个步骤</h3>
+        <ol class="tight">
+          <li>创建初始的设计类（从分析类图出发，补充实现所需的类）。</li>
+          <li>确定设计类的职责。</li>
+          <li>确定设计类间的关系（关联、依赖、泛化、聚合/组合）。</li>
+          <li>确定设计类的属性（补充实现层面的属性与可见性）。</li>
+          <li>形成整体设计类图，检查一致性。</li>
+        </ol>
+
+        <h3>9.9 程序设计语言的选择</h3>
+        <p>五个考虑因素：<b>软件的应用领域、与遗留系统的交互、软件的特殊功能及需求、软件的目标平台、程序员的编程经验</b>。</p>
+
+        <h3>9.10 面向对象软件设计的优势</h3>
+        <ul class="tight">
+          <li><b>高层抽象和自然过渡</b>：分析、设计使用一致的对象概念。</li>
+          <li><b>多种形式和粗粒度的软件重用</b>：继承、组合、构件复用。</li>
+          <li><b>系统化的软件设计</b>：以对象/类为中心组织系统。</li>
+          <li><b>支持软件的扩展和变更</b>：封装与多态使修改影响面小。</li>
+        </ul>
+
+        <h3>9.11 设计阶段应提供的文档</h3>
+        <p><b>设计规格说明书</b>。不要和需求阶段的需求规格说明书、详细设计阶段的流程图/源程序混淆——题目问"设计阶段应提供的文档"，答设计规格说明书。</p>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
             <button class="qchip" data-q="72">72</button>
             <button class="qchip" data-q="75">75</button>
             <button class="qchip" data-q="82">82</button>
+            <button class="qchip" data-q="121">121</button>
+            <button class="qchip" data-q="125">125</button>
+            <button class="qchip" data-q="126">126</button>
+            <button class="qchip" data-q="127">127</button>
+            <button class="qchip" data-q="128">128</button>
+            <button class="qchip" data-q="129">129</button>
+            <button class="qchip" data-q="130">130</button>
+            <button class="qchip" data-q="131">131</button>
+            <button class="qchip" data-q="132">132</button>
+            <button class="qchip" data-q="133">133</button>
+            <button class="qchip" data-q="134">134</button>
+            <button class="qchip" data-q="135">135</button>
+            <button class="qchip" data-q="136">136</button>
+            <button class="qchip" data-q="137">137</button>
+            <button class="qchip" data-q="138">138</button>
+            <button class="qchip" data-q="139">139</button>
+            <button class="qchip" data-q="140">140</button>
           </div>
         </div>
       </div>
@@ -1433,12 +1670,65 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <h3>10.5 黑盒测试方法</h3>
         <p>等价类划分、边界值分析、因果图、判定表、错误推测。黑盒不看代码，只看"输入→输出"是否符合规格。</p>
 
+        <h3>10.6 环形复杂度与基本路径测试</h3>
+        <p><b>环形复杂度 V(G)</b> 有三种等价算法，结果一定相同：</p>
+        <ul class="tight">
+          <li>V(G) = <b>E − N + 2</b>（E 为边数，N 为结点数）；</li>
+          <li>V(G) = <b>判定结点数 + 1</b>；</li>
+          <li>V(G) = 流图围成的<b>区域数</b>（含外部区域）。</li>
+        </ul>
+        <p><b>基本路径测试四步：</b>画流图 → 算 V(G) → 写 V(G) 条独立路径（基线路径 + 依次翻转各判定）→ 为每条路径设计"输入数据 + 预期输出"。</p>
+        <div class="note">
+          <div class="lbl">随堂例子</div>
+          <p>题目给出：输入 a、b → 判定 a&gt;0 → 判定 b&gt;0 → 分别算 a+b / a−b → 输出。N=6、E=7，所以 V(G)=7−6+2=3，独立路径正好 3 条。题库第 152 题有完整的流图与三组测试数据。</p>
+        </div>
+
+        <h3>10.7 单元测试测什么</h3>
+        <ol class="tight">
+          <li><b>模块接口</b>测试：参数、返回值、全局数据。</li>
+          <li><b>模块局部数据结构</b>测试：局部变量、数组越界、初始化。</li>
+          <li><b>模块独立执行路径</b>测试：覆盖模块内部各条路径。</li>
+          <li><b>模块错误处理通道</b>测试：异常与错误处理。</li>
+          <li><b>模块边界条件</b>测试：边界值、极值、空值。</li>
+        </ol>
+
+        <h3>10.8 测试用例与"成功的测试"</h3>
+        <p><b>测试用例 = 输入数据 + 预期输出结果</b>（还可包含执行条件）。没有预期输出，就无法判断测试是否通过。</p>
+        <p><b>成功的测试</b>是指<b>发现了程序的错误</b>的测试——测试的目的是发现错误，不是证明程序正确，也不是改正错误（那是调试）。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「与设计测试数据无关的文档」选<b>项目开发计划/设计</b>。设计测试数据要依据需求（黑盒）和源程序、数据结构（白盒）。</p>
+        </div>
+
+        <h3>10.9 确认测试 vs 验收测试</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th></th><th>确认测试</th><th>验收测试</th></tr></thead>
+            <tbody>
+              <tr><td data-th="">依据</td><td data-th="确认测试">需求定义/需求规格说明书</td><td data-th="验收测试">需求规格说明书与合同</td></tr>
+              <tr><td data-th="">谁主导</td><td data-th="确认测试">开发方测试组</td><td data-th="验收测试"><b>用户</b></td></tr>
+              <tr><td data-th="">对应开发阶段</td><td data-th="确认测试"><b>概要设计</b></td><td data-th="验收测试">需求分析（交付前）</td></tr>
+              <tr><td data-th="">回答的问题</td><td data-th="确认测试">产品是否符合需求定义</td><td data-th="验收测试">用户是否认可、能否接收</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>测试的先后顺序：<b>单元测试 → 集成（组装）测试 → 确认测试/有效性测试 → 系统测试 → 验收测试</b>。</p>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
             <button class="qchip" data-q="76">76</button>
             <button class="qchip" data-q="83">83</button>
             <button class="qchip" data-q="84">84</button>
+            <button class="qchip" data-q="141">141</button>
+            <button class="qchip" data-q="142">142</button>
+            <button class="qchip" data-q="144">144</button>
+            <button class="qchip" data-q="145">145</button>
+            <button class="qchip" data-q="146">146</button>
+            <button class="qchip" data-q="147">147</button>
+            <button class="qchip" data-q="149">149</button>
+            <button class="qchip" data-q="150">150</button>
+            <button class="qchip" data-q="152">152</button>
           </div>
         </div>
       </div>
@@ -1505,6 +1795,14 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
           <p>这四个词按"<b>防 → 忍 → 找 → 修</b>"的顺序记，逻辑是从事前到事后，写出来很顺。</p>
         </div>
 
+        <h3>11.5 维护工作量：完善性最大</h3>
+        <p>在软件维护阶段的全部工作中，<b>完善性维护所占比例最大</b>（通常在一半以上），其次是适应性维护，纠正性维护约占两成，预防性维护最少。</p>
+        <p>维护的四种形式（纠正性、完善性、适应性、预防性）也常作为"列举题"直接考，答的时候按<b>改错误 / 加功能 / 适应环境 / 为将来</b>各配一句话即可。</p>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>维护里最花时间的是"加功能"——完善性维护。</p>
+        </div>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -1513,6 +1811,9 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="80">80</button>
             <button class="qchip" data-q="86">86</button>
             <button class="qchip" data-q="91">91</button>
+            <button class="qchip" data-q="143">143</button>
+            <button class="qchip" data-q="148">148</button>
+            <button class="qchip" data-q="151">151</button>
           </div>
         </div>
       </div>
@@ -1587,7 +1888,7 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <div class="sec-no">13</div>
         <div>
           <div class="sec-t">简答题答题模板</div>
-          <div class="sec-sub">20 道简答/资料题的画图与作答套路</div>
+          <div class="sec-sub">全套 42 道简答/资料题的画图与作答套路</div>
         </div>
       </div>
       <div class="sec-body">
@@ -1608,6 +1909,10 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <div class="note">
           <div class="lbl">实例（车票订购系统）</div>
           <p>参与者：用户。用例：登录、购票、退票、改签、支付。其中登录/购票/退票/改签都 <code>«include»</code> 支付——因为支付是每次都必须执行的公共行为。<br>购票用例描述：标识 UC-Order；执行者 用户；目标 购买车票；前置条件 用户已登录；交互动作 ①选择车次与票种 ②提交购票信息 ③支付费用。</p>
+        </div>
+        <div class="note">
+          <div class="lbl">实例（教学管理系统）</div>
+          <p>参与者：学生、教师、教务管理员。学生——选课、退课、查询成绩；教师——录入成绩、查询成绩；教务管理员——课程管理、排课管理、学籍管理。注意参与者画在系统边界外，用例画在边界内。</p>
         </div>
 
         <h3>13.2 顺序图（时序图）</h3>
@@ -1640,6 +1945,10 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
           <div class="lbl">实例（打印机）</div>
           <p>状态：闲置、打印中、缺纸、卡纸、关闭。<br>迁移：初态→闲置；闲置 --接到打印命令--> 打印中；打印中 --缺纸--> 缺纸；缺纸 --装纸--> 闲置；打印中 --卡纸--> 卡纸；卡纸 --故障排除--> 闲置；任意状态 --关闭--> 关闭。<br>注意题目说"装纸后进入闲置状态""故障排除后恢复闲置状态"，不要画成回到打印中——严格按题干文字走。</p>
         </div>
+        <div class="note">
+          <div class="lbl">实例（复印机）</div>
+          <p>状态：关闭、待机（就绪）、复印中、缺纸、卡纸。<br>迁移：接通电源→关闭；开机→待机；接到复印命令→复印中；复印完成→待机；检测到缺纸→缺纸；装入纸张→待机；检测到卡纸→卡纸；排除故障→待机；关机→关闭；断电→终止。<br>和打印机题一样，缺纸、卡纸处理完都<b>回到待机</b>。</p>
+        </div>
 
         <h3>13.4 类图 / 分析类图</h3>
         <p><b>构成要素：</b>类（三格矩形：类名/属性/方法）、关系连线（含多重性标注 1、0..*、*）。</p>
@@ -1654,6 +1963,10 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
         <div class="note">
           <div class="lbl">实例（空巢老人看护）</div>
           <p>类：老人、家属、医护人员、健康数据、监测设备、告警记录、看护计划。<br>关系：老人 1—* 健康数据（一个老人有多条健康记录）；老人 1—* 监测设备；老人 1—* 告警记录；家属/医护 *—* 老人（关注关系）；告警记录由健康数据触发。</p>
+        </div>
+        <div class="note">
+          <div class="lbl">实例（订单管理系统）</div>
+          <p>类：客户、订单、订单项、商品、支付记录、收货信息。<br>关系：客户 1—* 订单（下单）；订单 1—* 订单项（包含）；商品 1—* 订单项（被订购）；订单 1—1 支付记录（支付）；订单 1—1 收货信息（配送至）。<br>先把类列全，再给每个类补主要属性与方法，最后标多重性——顺序不要乱。</p>
         </div>
 
         <h3>13.5 E-R 图</h3>
@@ -1695,6 +2008,26 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
           <li><b>获取需求六方式</b>：访谈会议、调查问卷、现场观摩、分析业务资料、软件原型、群体化方法。</li>
         </ul>
 
+        <h3>13.9 软件结构图（模块结构图）</h3>
+        <p><b>答题结构：顶层模块 → 子系统 → 功能模块。</b>矩形表示模块，模块间的连线表示<b>调用关系</b>，连线旁标注传递的数据/控制信息；上层负责调度，底层完成具体加工。</p>
+        <div class="note">
+          <div class="lbl">实例（书店电子商务系统）</div>
+          <p>顶层：书店电子商务系统。左分支"店员操作子系统"：图书入库、图书维护、订单处理、结算管理；右分支"客户购书子系统"：浏览查询、购物车、在线下单、订单查询。<br>每个底层模块再补一句功能说明（如"图书入库：登记新书并写入库存"），结构图 + 功能说明才算完整。</p>
+        </div>
+
+        <h3>13.10 基本路径测试</h3>
+        <p>四步固定模板：</p>
+        <ol class="tight">
+          <li><b>画流图</b>：语句/判定抽象为结点，控制流用有向边连接。</li>
+          <li><b>算环形复杂度</b>：V(G) = E − N + 2 = 判定结点数 + 1 = 区域数。</li>
+          <li><b>写独立路径</b>：共 V(G) 条，先基线再依次翻转各判定。</li>
+          <li><b>设计测试用例</b>：用表格列出"路径 / 输入数据 / 预期输出"。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">示例</div>
+          <p>两判定程序：N=6、E=7，V(G)=3；三条独立路径 1→2→3→4→6、1→2→3→5→6、1→2→5→6，对应 (2,3)→5、(2,−1)→3、(−1,5)→−6。题库第 152 题有完整流图。</p>
+        </div>
+
         <div class="qref">
           <div class="qref-h">对应题目</div>
           <div class="qchips">
@@ -1703,6 +2036,11 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
             <button class="qchip" data-q="78">78</button>
             <button class="qchip" data-q="92">92</button>
             <button class="qchip" data-q="95">95</button>
+            <button class="qchip" data-q="122">122</button>
+            <button class="qchip" data-q="123">123</button>
+            <button class="qchip" data-q="124">124</button>
+            <button class="qchip" data-q="140">140</button>
+            <button class="qchip" data-q="152">152</button>
           </div>
         </div>
       </div>
@@ -1787,6 +2125,16 @@ mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 
               <tr><td data-th="要记的"数"">缺陷 <b>4</b> 应对</td><td data-th="内容">预防、容忍、发现、修复</td></tr>
               <tr><td data-th="要记的"数"">获取需求 <b>6</b> 方式</td><td data-th="内容">访谈会议、问卷、现场观摩、业务资料、原型、群体化</td></tr>
               <tr><td data-th="要记的"数"">测试 <b>4</b> 层次</td><td data-th="内容">单元、集成、确认、系统</td></tr>
+              <tr><td data-th="要记的数">软件开发 <b>4</b> 问题</td><td data-th="内容">开发过程、开发方法、开发管理、质量保证</td></tr>
+              <tr><td data-th="要记的数">软件工程 <b>8</b> 原则</td><td data-th="内容">抽象建模、模块化、重用、信息隐藏、关注点分离、分而治之、双向追踪、工具辅助</td></tr>
+              <tr><td data-th="要记的数">程序质量保证 <b>4</b> 做法</td><td data-th="内容">遵循编码风格、采用程序设计方法学、开展代码重用、结对编程</td></tr>
+              <tr><td data-th="要记的数">代码质量分析 <b>3</b> 方法</td><td data-th="内容">人工审查、自动化分析、程序测试</td></tr>
+              <tr><td data-th="要记的数">体系结构 <b>6</b> 风格</td><td data-th="内容">分层、管道与过滤器、黑板、MVC、SOA、总线</td></tr>
+              <tr><td data-th="要记的数">用户界面 <b>4</b> 元素</td><td data-th="内容">静态、动态、用户输入、用户命令</td></tr>
+              <tr><td data-th="要记的数">设计类图 <b>5</b> 步</td><td data-th="内容">初始设计类、职责、关系、属性、整体类图</td></tr>
+              <tr><td data-th="要记的数">单元测试 <b>5</b> 内容</td><td data-th="内容">接口、局部数据结构、独立路径、错误处理、边界条件</td></tr>
+              <tr><td data-th="要记的数">部署 <b>3</b> 原则</td><td data-th="内容">最小化、相关性、适应性</td></tr>
+              <tr><td data-th="要记的数">需求文档 <b>6</b> 注意</td><td data-th="内容">遵循规范、图文并茂、完整表述、共同参与、语言简练、前后一致</td></tr>
             </tbody>
           </table>
         </div>
@@ -2014,12 +2362,12 @@ document.addEventListener('click', e => {
   location.href = 'index.html?q=' + encodeURIComponent(id);
 });
 
-/* 全量回顾：生成 1..95 */
+/* 全量回顾：生成 1..152 */
 (function buildAllChips(){
   const box = document.getElementById('all-chips');
   if(!box) return;
   let html = '';
-  for(let i = 1; i <= 95; i++) html += `<button class="qchip" data-q="${i}">${i}</button>`;
+  for(let i = 1; i <= 152; i++) html += `<button class="qchip" data-q="${i}">${i}</button>`;
   box.innerHTML = html;
 })();
 
