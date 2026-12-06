@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件工程 · 知识点汇总</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3ESE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:210 25% 98%;
+  --fg:224 71% 4%;
+  --card:0 0% 100%;
+  --muted:210 20% 96%;
+  --muted-fg:215 16% 42%;
+  --border:214 18% 89%;
+  --border-strong:215 20% 82%;
+  --primary:222 47% 11%;
+  --primary-fg:0 0% 100%;
+  --ring:222 47% 11%;
+  --green:142 71% 35%;
+  --green-bg:140 60% 96%;
+  --green-border:141 50% 82%;
+  --red:0 72% 45%;
+  --red-bg:0 86% 97%;
+  --red-border:0 80% 88%;
+  --amber:32 90% 40%;
+  --amber-bg:40 100% 96%;
+  --amber-border:38 90% 84%;
+  --blue:217 80% 45%;
+  --blue-bg:214 90% 96%;
+  --blue-border:214 80% 86%;
+  --radius:0.65rem;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px -4px rgba(15,23,42,.06);
+}
+.dark{
+  --bg:224 28% 7%;
+  --fg:210 20% 96%;
+  --card:224 24% 10%;
+  --muted:224 20% 15%;
+  --muted-fg:215 16% 62%;
+  --border:224 18% 19%;
+  --border-strong:224 16% 26%;
+  --primary:210 20% 96%;
+  --primary-fg:224 28% 7%;
+  --ring:210 20% 80%;
+  --green:142 62% 62%;
+  --green-bg:145 45% 12%;
+  --green-border:145 40% 26%;
+  --red:0 80% 68%;
+  --red-bg:0 45% 13%;
+  --red-border:0 45% 28%;
+  --amber:38 92% 62%;
+  --amber-bg:35 45% 13%;
+  --amber-border:35 40% 28%;
+  --blue:214 90% 70%;
+  --blue-bg:217 40% 15%;
+  --blue-border:217 35% 30%;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -8px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:hsl(var(--bg));color:hsl(var(--fg));
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  transition:background-color .2s,color .2s;
+}
+::selection{background:hsl(var(--primary)/.14)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+a{color:hsl(var(--blue));text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;
+  background:hsl(var(--muted));padding:1px 5px;border-radius:4px;border:1px solid hsl(var(--border))}
+hr.sep{border:none;border-top:1px solid hsl(var(--border))}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:hsl(var(--bg)/.85);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid hsl(var(--border))}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:30px;height:30px;border-radius:8px;background:hsl(var(--primary));color:hsl(var(--primary-fg));
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.02em;flex:0 0 auto}
+.brand-t{font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.brand-s{font-size:11px;color:hsl(var(--muted-fg));white-space:nowrap}
+.sp{flex:1}
+.nav{display:flex;gap:2px;background:hsl(var(--muted));padding:3px;border-radius:9px;border:1px solid hsl(var(--border))}
+.nav a{padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:500;color:hsl(var(--muted-fg));
+  text-decoration:none;white-space:nowrap;transition:.15s}
+.nav a:hover{color:hsl(var(--fg));text-decoration:none}
+.nav a.on{background:hsl(var(--card));color:hsl(var(--fg));box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;
+  border-radius:calc(var(--radius) - 2px);font-size:12.5px;font-weight:500;white-space:nowrap;
+  border:1px solid transparent;transition:.15s}
+.btn:active{transform:translateY(1px)}
+.btn-outline{border-color:hsl(var(--border));background:hsl(var(--card));color:hsl(var(--fg))}
+.btn-outline:hover{background:hsl(var(--muted))}
+.btn-icon{width:32px;padding:0}
+.btn-sm{height:26px;padding:0 9px;font-size:11.5px}
+
+/* ---------- 布局 ---------- */
+.shell{max-width:1240px;margin:0 auto;padding:22px 20px 80px;display:grid;
+  grid-template-columns:250px minmax(0,1fr);gap:30px;align-items:start}
+@media (max-width:920px){.shell{grid-template-columns:1fr;gap:16px;padding:16px 14px 60px}}
+
+.side{position:sticky;top:66px;max-height:calc(100vh - 90px);overflow-y:auto;
+  display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;padding-bottom:8px;
+  min-width:0}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:hsl(var(--border-strong));border-radius:999px}
+@media (max-width:920px){
+  .side{position:static;max-height:none;overflow:visible;order:-1;gap:10px}
+  /* 移动端：目录压成一行横向滚动的胶囊条，正文首屏可见 */
+  .side-card{padding:10px 11px}
+  .side-card:last-child{display:none}
+  .side-h{margin-bottom:7px}
+  .side .toc{flex-direction:row;gap:6px;overflow-x:auto;overflow-y:hidden;
+    padding-bottom:3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .side .toc::-webkit-scrollbar{display:none}
+  .side .toc-item{flex:0 0 auto;width:auto;padding:5px 11px;border:1px solid hsl(var(--border));
+    border-radius:999px;white-space:nowrap;background:hsl(var(--card))}
+  .side .toc-item .n{display:none}
+  .side .toc-item.on{border-color:hsl(var(--fg)/.35);background:hsl(var(--fg)/.06)}
+}
+
+.card{background:hsl(var(--card));border:1px solid hsl(var(--border));
+  border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.side-card{padding:13px;min-width:0}
+.side-h{font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+  color:hsl(var(--muted-fg));margin-bottom:9px}
+
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:10px;top:9px;width:14px;height:14px;color:hsl(var(--muted-fg))}
+.input{height:32px;width:100%;padding:0 10px 0 31px;border-radius:calc(var(--radius) - 2px);
+  border:1px solid hsl(var(--border));background:hsl(var(--card));font-size:12.5px;outline:none;transition:.15s}
+.input::placeholder{color:hsl(var(--muted-fg))}
+.input:focus{border-color:hsl(var(--ring)/.5);box-shadow:0 0 0 3px hsl(var(--ring)/.12)}
+
+.toc{display:flex;flex-direction:column;gap:1px}
+.toc-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;
+  border-radius:7px;font-size:12.5px;color:hsl(var(--muted-fg));transition:.13s;line-height:1.45}
+.toc-item:hover{background:hsl(var(--muted));color:hsl(var(--fg))}
+.toc-item.on{background:hsl(var(--muted));color:hsl(var(--fg));font-weight:600}
+.toc-item .n{font-size:10.5px;font-variant-numeric:tabular-nums;opacity:.6;flex:0 0 auto;min-width:14px}
+.toc-item .nm{flex:1;min-width:0}
+
+.legend{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:hsl(var(--muted-fg))}
+.legend-row{display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+
+/* ---------- 主内容 ---------- */
+.main{min-width:0}
+.hero{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 3px);
+  padding:22px 22px 20px;box-shadow:var(--shadow);margin-bottom:20px}
+.hero h1{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.35;margin-bottom:8px}
+.hero p{font-size:13.5px;color:hsl(var(--muted-fg));line-height:1.75;max-width:66ch}
+.hero-stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px;padding-top:15px;border-top:1px solid hsl(var(--border))}
+.hstat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+.hstat .k{font-size:11.5px;color:hsl(var(--muted-fg));margin-top:1px}
+.howto{margin-top:16px;background:hsl(var(--blue-bg));border:1px solid hsl(var(--blue-border));
+  border-radius:calc(var(--radius) - 1px);padding:12px 14px;font-size:12.5px;line-height:1.75}
+.howto b{color:hsl(var(--blue))}
+
+.sec{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 2px);
+  padding:22px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:74px}
+.sec-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:4px}
+.sec-no{width:30px;height:30px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+  background:hsl(var(--primary));color:hsl(var(--primary-fg));font-size:13px;font-weight:700;
+  font-variant-numeric:tabular-nums;margin-top:1px}
+.sec-t{font-size:18px;font-weight:680;letter-spacing:-.015em;line-height:1.4}
+.sec-sub{font-size:12.5px;color:hsl(var(--muted-fg));margin-top:1px}
+.sec-body{margin-top:16px}
+
+h3{font-size:14.5px;font-weight:650;letter-spacing:-.01em;margin:20px 0 8px;line-height:1.5}
+h3:first-child{margin-top:0}
+h4{font-size:13px;font-weight:650;margin:14px 0 6px;color:hsl(var(--fg))}
+p{font-size:13.5px;line-height:1.8;color:hsl(var(--fg))}
+p+p{margin-top:8px}
+.muted{color:hsl(var(--muted-fg))}
+ul,ol{padding-left:20px;margin:8px 0}
+li{font-size:13.5px;line-height:1.8;margin:3px 0}
+li::marker{color:hsl(var(--muted-fg))}
+ul.tight li,ol.tight li{margin:1px 0}
+
+/* 一句话记住 */
+.key{margin:14px 0;background:hsl(var(--amber-bg));border:1px solid hsl(var(--amber-border));
+  border-left:3px solid hsl(var(--amber));border-radius:8px;padding:11px 14px}
+.key .lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:hsl(var(--amber));
+  text-transform:uppercase;margin-bottom:4px}
+.key p{font-size:13.5px;font-weight:550;line-height:1.7}
+
+/* 易错提示 */
+.trap{margin:14px 0;background:hsl(var(--red-bg));border:1px solid hsl(var(--red-border));
+  border-left:3px solid hsl(var(--red));border-radius:8px;padding:11px 14px}
+.trap .lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:hsl(var(--red));
+  text-transform:uppercase;margin-bottom:4px}
+.trap p,.trap li{font-size:13px;line-height:1.75}
+.trap ul{margin:4px 0 0}
+
+/* 类比 / 补充 */
+.note{margin:14px 0;background:hsl(var(--blue-bg));border:1px solid hsl(var(--blue-border));
+  border-radius:8px;padding:11px 14px}
+.note .lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:hsl(var(--blue));
+  text-transform:uppercase;margin-bottom:4px}
+.note p,.note li{font-size:13px;line-height:1.75}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:440px}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid hsl(var(--border));vertical-align:top;line-height:1.65}
+th{background:hsl(var(--muted));font-weight:650;font-size:12px;color:hsl(var(--fg));white-space:nowrap}
+td:first-child,th:first-child{padding-left:11px}
+tbody tr:last-child td{border-bottom:none}
+td code{font-size:11.5px}
+.tag-y{color:hsl(var(--green));font-weight:650;white-space:nowrap}
+.tag-n{color:hsl(var(--red));font-weight:650;white-space:nowrap}
+
+/* 关系卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.mini-card{border:1px solid hsl(var(--border));border-radius:9px;padding:11px 12px;background:hsl(var(--muted)/.4)}
+.mini-card .t{font-size:12.5px;font-weight:650;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.mini-card .d{font-size:11.5px;color:hsl(var(--muted-fg));line-height:1.65}
+.mini-card .badge{font-size:9.5px;padding:1px 5px;border-radius:4px;font-weight:600;
+  background:hsl(var(--blue-bg));color:hsl(var(--blue));border:1px solid hsl(var(--blue-border))}
+
+/* 图示 */
+figure{margin:16px 0;padding:14px;background:hsl(var(--muted)/.45);
+  border:1px solid hsl(var(--border));border-radius:10px;overflow-x:auto}
+figure svg{display:block;margin:0 auto;max-width:100%;height:auto}
+figcaption{font-size:11.5px;color:hsl(var(--muted-fg));text-align:center;margin-top:10px;line-height:1.6}
+.dgm-t{font-size:11.5px;fill:hsl(var(--fg));font-weight:600}
+.dgm-s{font-size:10px;fill:hsl(var(--muted-fg))}
+.dgm-box{fill:hsl(var(--card));stroke:hsl(var(--border-strong));stroke-width:1.2}
+.dgm-line{stroke:hsl(var(--border-strong));stroke-width:1.3;fill:none}
+.dgm-arrow{stroke:hsl(var(--muted-fg));stroke-width:1.3;fill:none}
+.dgm-fill{fill:hsl(var(--primary));stroke:none}
+
+/* 题目联动 */
+.qref{margin-top:18px;padding-top:14px;border-top:1px dashed hsl(var(--border))}
+.qref-h{font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+  color:hsl(var(--muted-fg));margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qchips{display:flex;flex-wrap:wrap;gap:5px}
+.qchip{min-width:26px;height:23px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600;
+  border:1px solid hsl(var(--border));background:hsl(var(--muted));color:hsl(var(--muted-fg));
+  font-variant-numeric:tabular-nums;transition:.13s;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.qchip:hover{border-color:hsl(var(--border-strong));color:hsl(var(--fg));transform:translateY(-1px)}
+.qchip.right{background:hsl(var(--green-bg));border-color:hsl(var(--green-border));color:hsl(var(--green))}
+.qchip.wrong{background:hsl(var(--red-bg));border-color:hsl(var(--red-border));color:hsl(var(--red))}
+.qchip.pending{background:hsl(var(--card));border-color:hsl(var(--border));color:hsl(var(--muted-fg))}
+.qchip .m{font-size:9px;opacity:.8}
+
+/* 搜索空态 */
+.noresult{display:none;padding:40px 20px;text-align:center;color:hsl(var(--muted-fg));font-size:13.5px}
+.noresult.on{display:block}
+mark{background:hsl(var(--amber)/.28);color:inherit;border-radius:2px;padding:0 1px}
+
+/* 顶部进度条 */
+.readbar{position:fixed;top:0;left:0;height:2px;background:hsl(var(--primary));z-index:60;
+  width:0;transition:width .1s linear;opacity:.75}
+
+@media (max-width:680px){
+  .hero{padding:16px 15px}
+  .hero h1{font-size:18px}
+  .sec{padding:16px 14px}
+  .sec-t{font-size:16px}
+  .sec-no{width:26px;height:26px;font-size:12px}
+  .brand-s{display:none}
+  .topbar-in{padding:8px 12px;gap:8px}
+  .nav a{padding:4px 8px;font-size:12px}
+  .hero-stats{gap:16px}
+  .cards{grid-template-columns:1fr}
+
+  /* 移动端：表格转为卡片，避免横向裁切关键列 */
+  .tw{overflow-x:visible;margin:12px 0}
+  .tw table{min-width:0;width:100%;display:block}
+  .tw thead{display:none}
+  .tw tbody{display:block}
+  .tw tbody tr{display:block;border:1px solid hsl(var(--border));
+    border-radius:9px;padding:9px 11px;margin-bottom:8px;background:hsl(var(--muted)/.35)}
+  .tw tbody tr:last-child{margin-bottom:0}
+  .tw td{display:block;padding:2px 0;border:none;font-size:12.5px;line-height:1.65}
+  .tw td:first-child{font-weight:650;font-size:13px;padding-bottom:3px}
+  .tw td:first-child::before{content:none}
+  .tw td:not(:first-child)::before{
+    content:attr(data-th) "：";color:hsl(var(--muted-fg));font-weight:500;
+  }
+  .tw td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">SE</div>
+      <div>
+        <div class="brand-t">软件工程 · 知识点汇总</div>
+        <div class="brand-s">零基础速通 · 覆盖全部 95 题考点</div>
+      </div>
+    </div>
+    <div class="sp"></div>
+    <nav class="nav">
+      <a href="index.html">题库练习</a>
+      <a href="knowledge.html" class="on">知识点汇总</a>
+    </nav>
+    <button class="btn btn-outline btn-icon" id="btn-theme" title="切换深浅色">
+      <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg id="icon-moon" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="side">
+    <div class="card side-card">
+      <div class="side-h">搜索知识点</div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="input" id="kw" placeholder="如：封装、DFD、维护…">
+      </div>
+      <div style="height:12px"></div>
+      <div class="side-h">目录</div>
+      <div class="toc" id="toc"></div>
+    </div>
+    <div class="card side-card">
+      <div class="side-h">题目标记</div>
+      <div class="legend">
+        <div class="legend-row"><span class="dot" style="background:hsl(var(--green))"></span>已答对</div>
+        <div class="legend-row"><span class="dot" style="background:hsl(var(--red))"></span>已答错</div>
+        <div class="legend-row"><span class="dot" style="background:hsl(var(--border-strong))"></span>未作答</div>
+      </div>
+      <hr class="sep" style="margin:11px 0">
+      <p style="font-size:11.5px;color:hsl(var(--muted-fg));line-height:1.65">
+        点右侧编号可直接跳到该题。标记随答题进度自动更新。
+      </p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="hero">
+      <h1>软件工程知识点汇总</h1>
+      <p>这份材料按「从零到能做题」的顺序编排：先讲清概念是什么、为什么这样设计，再点出考试怎么考、容易错在哪。每一节末尾都挂着对应的题号，读完可以直接跳过去验证。</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="v">14</div><div class="k">知识板块</div></div>
+        <div class="hstat"><div class="v">95</div><div class="k">覆盖题目</div></div>
+        <div class="hstat"><div class="v">26</div><div class="k">判断题陷阱</div></div>
+        <div class="hstat"><div class="v">20</div><div class="k">简答模板</div></div>
+      </div>
+      <div class="howto">
+        <b>怎么用：</b>第一遍按顺序读，遇到「一句话记住」就停下来复述一遍；第二遍只看橙色「一句话记住」和红色「易错」框；考前把第 14 节判断题陷阱表过一遍。每个板块右下角的编号可以点，直接跳到题库里那道题。
+      </div>
+    </div>
+
+    <!-- ================= 1 ================= -->
+    <section class="sec" id="s1" data-title="软件与软件工程基础">
+      <div class="sec-head">
+        <div class="sec-no">1</div>
+        <div>
+          <div class="sec-t">软件与软件工程基础</div>
+          <div class="sec-sub">先搞清楚"软件"到底包含什么，以及为什么需要"工程化"</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>1.1 软件 = 程序 + 数据 + 文档</h3>
+        <p>这是整门课最基础、也最容易被扣分的定义。<b>软件不只是代码</b>，它是三样东西的集合：</p>
+        <ul>
+          <li><b>程序</b>：可执行的指令序列，是软件的"动作"。</li>
+          <li><b>数据</b>：程序处理的对象和结果，包括数据库、配置文件、初始数据。</li>
+          <li><b>文档</b>：需求规格说明书、设计文档、用户手册、测试报告等，是软件的"说明"。没有文档的软件无法维护，也就不能算完整软件。</li>
+        </ul>
+        <p>注意：<b>体系结构不属于软件的组成部分</b>。体系结构是软件的"组织方式/设计决策"，是对软件的一种抽象描述，不是软件这个产品的实体成分。</p>
+
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>软件 = 程序 + 数据 + 文档；体系结构不在其中。</p>
+        </div>
+
+        <h3>1.2 软件的四个特点</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>特点</th><th>含义</th><th>为什么重要</th></tr></thead>
+            <tbody>
+              <tr><td data-th="特点">逻辑产品</td><td data-th="含义">软件是脑力劳动的产物，没有物理实体</td><td data-th="为什么重要">看不见摸不着，所以质量要靠文档和评审来保证</td></tr>
+              <tr><td data-th="特点">生产主要是研制</td><td data-th="含义">每个软件都要重新设计和开发，不能像零件一样批量复制</td><td data-th="为什么重要">决定了软件成本高、进度难估</td></tr>
+              <tr><td data-th="特点">不存在磨损</td><td data-th="含义">软件用久了不会"用坏"，但会因环境变化而"过时"</td><td data-th="为什么重要">所以维护主要是适应和改进，不是修理</td></tr>
+              <tr><td data-th="特点">费用不断上升</td><td data-th="含义">维护成本往往超过开发成本</td><td data-th="为什么重要">所以要在设计阶段就考虑可维护性</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「软件就是程序」是<b>错的</b>。这是最常见的判断陷阱——漏掉了数据和文档。</p>
+        </div>
+
+        <h3>1.3 软件危机</h3>
+        <p>指软件开发过程中出现的一系列严重问题，典型表现有五个：</p>
+        <ul class="tight">
+          <li>开发进度经常延迟</li>
+          <li>质量无法保证</li>
+          <li>成本超出预算</li>
+          <li>软件维护困难</li>
+          <li>失败风险很大</li>
+        </ul>
+        <p>软件危机催生了"软件工程"——用工程化的方法（而不是个人技艺）来开发软件。</p>
+
+        <h3>1.4 软件工程三要素</h3>
+        <div class="cards">
+          <div class="mini-card">
+            <div class="t">方法 <span class="badge">method</span></div>
+            <div class="d">"怎么做"——技术途径，如结构化方法、面向对象方法。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">工具 <span class="badge">tool</span></div>
+            <div class="d">"用什么做"——支撑方法落地的软件，如建模工具、编译器、测试工具。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">过程 <span class="badge">process</span></div>
+            <div class="d">"按什么顺序做"——把方法和工具串起来的工作流程。</div>
+          </div>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>三要素是<b>方法、工具、过程</b>，「模型」<b>不是</b>。很多人会把"模型"当成要素，因为过程模型、数据模型满篇都是，但要素层面没有它。</p>
+        </div>
+
+        <h3>1.5 编码原则</h3>
+        <p>写代码的三条原则：<b>易读</b>、<b>易改</b>、<b>易重用</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「易记」<b>不是</b>编码原则。代码是写给人看的、给机器执行的，不是给人背的。</p>
+        </div>
+
+        <h3>1.6 为什么要发展软件产业</h3>
+        <p>这是简答题常考的观点题（见第 13 节模板），核心逻辑是四条：软件是数字经济的核心基础；自主可控关系到网络安全；产业附加值高、带动就业；国家在人才、政策、知识产权上持续投入形成生态。</p>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="60">60</button>
+            <button class="qchip" data-q="61">61</button>
+            <button class="qchip" data-q="62">62</button>
+            <button class="qchip" data-q="69">69</button>
+            <button class="qchip" data-q="85">85</button>
+            <button class="qchip" data-q="93">93</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2 ================= -->
+    <section class="sec" id="s2" data-title="软件生命周期与过程模型">
+      <div class="sec-head">
+        <div class="sec-no">2</div>
+        <div>
+          <div class="sec-t">软件生命周期与过程模型</div>
+          <div class="sec-sub">软件从生到死经历哪几步，以及不同的"走法"</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>2.1 生命周期六阶段</h3>
+        <figure>
+          <svg viewBox="0 0 700 132" width="700" height="132" role="img" aria-label="软件生命周期六阶段">
+            <defs>
+              <marker id="ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="hsl(var(--muted-fg))"/>
+              </marker>
+            </defs>
+            <g>
+              <rect class="dgm-box" x="8" y="38" width="98" height="46" rx="8"/>
+              <text class="dgm-t" x="57" y="58" text-anchor="middle">需求分析</text>
+              <text class="dgm-s" x="57" y="73" text-anchor="middle">做什么</text>
+
+              <rect class="dgm-box" x="126" y="38" width="98" height="46" rx="8"/>
+              <text class="dgm-t" x="175" y="58" text-anchor="middle">软件设计</text>
+              <text class="dgm-s" x="175" y="73" text-anchor="middle">怎么做</text>
+
+              <rect class="dgm-box" x="244" y="38" width="98" height="46" rx="8"/>
+              <text class="dgm-t" x="293" y="58" text-anchor="middle">编码实现</text>
+              <text class="dgm-s" x="293" y="73" text-anchor="middle">写出来</text>
+
+              <rect class="dgm-box" x="362" y="38" width="98" height="46" rx="8"/>
+              <text class="dgm-t" x="411" y="58" text-anchor="middle">软件测试</text>
+              <text class="dgm-s" x="411" y="73" text-anchor="middle">验对错</text>
+
+              <rect class="dgm-box" x="480" y="38" width="98" height="46" rx="8"/>
+              <text class="dgm-t" x="529" y="58" text-anchor="middle">部署运行</text>
+              <text class="dgm-s" x="529" y="73" text-anchor="middle">交上线</text>
+
+              <rect class="dgm-box" x="598" y="38" width="94" height="46" rx="8"/>
+              <text class="dgm-t" x="645" y="58" text-anchor="middle">使用维护</text>
+              <text class="dgm-s" x="645" y="73" text-anchor="middle">一直改</text>
+
+              <path class="dgm-arrow" d="M106 61 L124 61" marker-end="url(#ar1)"/>
+              <path class="dgm-arrow" d="M224 61 L242 61" marker-end="url(#ar1)"/>
+              <path class="dgm-arrow" d="M342 61 L360 61" marker-end="url(#ar1)"/>
+              <path class="dgm-arrow" d="M460 61 L478 61" marker-end="url(#ar1)"/>
+              <path class="dgm-arrow" d="M578 61 L596 61" marker-end="url(#ar1)"/>
+            </g>
+          </svg>
+          <figcaption>六个阶段顺序衔接；实际项目中后三个阶段常交叉进行，但考试按这个顺序答</figcaption>
+        </figure>
+        <p>每个阶段的产出：需求分析→需求规格说明书；设计→设计说明书；编码→源程序；测试→测试报告；维护→维护记录。记住"<b>每个阶段都有文档产出</b>"，这是瀑布模型的特征。</p>
+
+        <h3>2.2 七种过程模型</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>模型</th><th>核心思想</th><th>优点</th><th>缺点</th><th>适用</th></tr></thead>
+            <tbody>
+              <tr><td data-th="模型"><b>瀑布</b></td><td data-th="核心思想">阶段严格顺序，逐级下落，每阶段评审后才进入下一阶段</td><td data-th="优点">规范、文档齐全、易管理</td><td data-th="缺点">不灵活，需求变更代价大，问题暴露晚</td><td data-th="适用">需求明确稳定、技术成熟</td></tr>
+              <tr><td data-th="模型"><b>增量</b></td><td data-th="核心思想">把系统切成若干增量，每次交付一部分可用功能</td><td data-th="优点">早期可用、风险分散、反馈快</td><td data-th="缺点">需良好架构规划，集成复杂</td><td data-th="适用">能分块交付、核心功能可先上线</td></tr>
+              <tr><td data-th="模型"><b>迭代</b></td><td data-th="核心思想">每轮都走完整的"设计—开发—测试—反馈"闭环，逐步精化</td><td data-th="优点">持续优化、快速修复</td><td data-th="缺点">需较强控制能力</td><td data-th="适用">需求逐步清晰、需要打磨质量</td></tr>
+              <tr><td data-th="模型"><b>原型</b></td><td data-th="核心思想">先做简易原型验证核心需求，再正式开发</td><td data-th="优点">降低需求理解偏差</td><td data-th="缺点">原型可能被误当成品</td><td data-th="适用">需求不清、用户说不明白</td></tr>
+              <tr><td data-th="模型"><b>螺旋</b></td><td data-th="核心思想">每圈包含"制定计划—风险分析—实施—评审"，<b>风险驱动</b></td><td data-th="优点">风险控制强</td><td data-th="缺点">成本高、需风险评估能力</td><td data-th="适用">大型、高风险项目</td></tr>
+              <tr><td data-th="模型"><b>基于构件</b></td><td data-th="核心思想">用可复用构件组装系统</td><td data-th="优点">复用度高、开发快</td><td data-th="缺点">依赖构件质量与匹配度</td><td data-th="适用">有成熟构件库的领域</td></tr>
+              <tr><td data-th="模型"><b>UP（统一过程）</b></td><td data-th="核心思想"><b>用例驱动、以架构为中心、迭代增量</b></td><td data-th="优点">结构与迭代兼顾</td><td data-th="缺点">较重、需裁剪</td><td data-th="适用">中大型面向对象项目</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>瀑布讲顺序，增量讲分块，迭代讲循环，原型讲试探，螺旋讲风险，构件讲复用，UP 讲用例与架构。</p>
+        </div>
+
+        <h3>2.3 怎么选模型（简答答题框架）</h3>
+        <p>这类题（如"扫码项目选哪种模型"）没有唯一答案，<b>答对思路比答对模型重要</b>。按四步走：</p>
+        <ol>
+          <li><b>先判断需求是否明确</b>：明确 → 瀑布；不明确 → 原型或迭代。</li>
+          <li><b>再看能否分块交付</b>：能 → 增量（先上核心功能再扩场景）。</li>
+          <li><b>再看风险高低</b>：高风险 → 螺旋。</li>
+          <li><b>最后结合团队与文档要求</b>：需多团队协作、要留档 → 瀑布/UP；要快速响应 → 敏捷。</li>
+        </ol>
+        <p>答题时务必"<b>选一个 + 说三条理由 + 说适用场景</b>"，不要罗列七八个模型却说不出理由。</p>
+
+        <h3>2.4 软件部署的四种方式</h3>
+        <ul>
+          <li><b>基于操作系统</b>：直接装到目标机器上，配置系统环境。</li>
+          <li><b>基于开发框架</b>：借助框架自带的部署能力（如应用服务器）。</li>
+          <li><b>基于中间件</b>：通过中间件统一管理部署与通信。</li>
+          <li><b>基于容器和镜像</b>：把应用和依赖打包成镜像，环境一致、可移植（当下主流）。</li>
+        </ul>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="68">68</button>
+            <button class="qchip" data-q="70">70</button>
+            <button class="qchip" data-q="73">73</button>
+            <button class="qchip" data-q="89">89</button>
+            <button class="qchip" data-q="90">90</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3 ================= -->
+    <section class="sec" id="s3" data-title="需求分析">
+      <div class="sec-head">
+        <div class="sec-no">3</div>
+        <div>
+          <div class="sec-t">需求分析</div>
+          <div class="sec-sub">搞清"要做什么"，而不是"怎么做"</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>3.1 需求分析在生命周期中的位置</h3>
+        <p>需求分析<b>之前</b>必须先做<b>可行性研究</b>——判断这个项目值不值得做、技术上可不可行、经济上划不划算。不做可行性研究就直接分析需求，是典型的顺序错误。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「需求规格说明书可以作为可行性研究的依据」是<b>错的</b>。顺序反了：先可行性研究，后需求分析，所以是可行性研究为需求分析提供依据。</p>
+        </div>
+
+        <h3>3.2 需求分析是"过程"，不是"阶段"</h3>
+        <p>教材的表述很关键：需求分析是一个<b>过程</b>，它贯穿于系统整个生命周期，而不只是软件生命周期早期的一项工作。原因很实际——需求会变，每次变更都要重新做需求分析。</p>
+        <p>另一个高频判断：<b>需求分析是开发方的工作，用户参与度不大</b>——<b>错</b>。用户必须深度参与，否则做出来的东西没人用。</p>
+
+        <h3>3.3 需求分析要回答的核心问题</h3>
+        <p>分析员要从用户那里解决的最重要的问题是：<b>要求软件做什么</b>。</p>
+        <p>注意区分：</p>
+        <ul class="tight">
+          <li>"做什么" → 需求分析</li>
+          <li>"怎么做" → 设计</li>
+          <li>"做得快不快" → 性能需求，属于需求的一部分但不是最核心的问题</li>
+        </ul>
+        <p>需求分析的<b>主要目的不是</b>解决具体实现方案（那是设计的事）。</p>
+
+        <h3>3.4 需求分析的四个方面工作</h3>
+        <figure>
+          <svg viewBox="0 0 660 86" width="660" height="86" role="img" aria-label="需求分析四方面工作">
+            <defs>
+              <marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="hsl(var(--muted-fg))"/>
+              </marker>
+            </defs>
+            <rect class="dgm-box" x="6" y="22" width="130" height="42" rx="8"/>
+            <text class="dgm-t" x="71" y="41" text-anchor="middle">问题识别</text>
+            <text class="dgm-s" x="71" y="56" text-anchor="middle">搞清现状与目标</text>
+
+            <rect class="dgm-box" x="168" y="22" width="130" height="42" rx="8"/>
+            <text class="dgm-t" x="233" y="41" text-anchor="middle">分析与综合</text>
+            <text class="dgm-s" x="233" y="56" text-anchor="middle">抽象出逻辑模型</text>
+
+            <rect class="dgm-box" x="330" y="22" width="150" height="42" rx="8"/>
+            <text class="dgm-t" x="405" y="41" text-anchor="middle">编写需求文档</text>
+            <text class="dgm-s" x="405" y="56" text-anchor="middle">SRS</text>
+
+            <rect class="dgm-box" x="512" y="22" width="140" height="42" rx="8"/>
+            <text class="dgm-t" x="582" y="41" text-anchor="middle">需求分析评审</text>
+            <text class="dgm-s" x="582" y="56" text-anchor="middle">确认无歧义</text>
+
+            <path class="dgm-arrow" d="M138 43 L166 43" marker-end="url(#ar2)"/>
+            <path class="dgm-arrow" d="M300 43 L328 43" marker-end="url(#ar2)"/>
+            <path class="dgm-arrow" d="M482 43 L510 43" marker-end="url(#ar2)"/>
+          </svg>
+          <figcaption>四步缺一不可，最后一环"评审"经常被漏答</figcaption>
+        </figure>
+
+        <h3>3.5 需求规格说明书（SRS）写什么、不写什么</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>应该写</th><th>不该写</th></tr></thead>
+            <tbody>
+              <tr><td data-th="应该写">功能需求（重要功能的描述）</td><td class="tag-n" data-th="不该写">算法的详细过程描述</td></tr>
+              <tr><td data-th="应该写">数据要求（输入输出、数据字典）</td><td class="tag-n" data-th="不该写">每个功能的具体实现方式</td></tr>
+              <tr><td data-th="应该写">性能要求</td><td class="tag-n" data-th="不该写">模块内部的代码结构</td></tr>
+              <tr><td data-th="应该写">约束条件（成本、进度、标准）</td><td data-th="不该写"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>SRS 只说"做什么、有什么约束"，绝不说"怎么实现"。写了算法过程就写错了地方。</p>
+        </div>
+
+        <h3>3.6 功能性需求 vs 非功能性需求</h3>
+        <div class="cards">
+          <div class="mini-card">
+            <div class="t">功能性需求</div>
+            <div class="d">系统"必须提供哪些服务"。如：能登录、能购票、能退票。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">非功能性需求</div>
+            <div class="d">对系统的<b>约束和限制</b>，反映质量与特性的额外要求。如：响应时间、并发量、安全性、可用性。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">开发约束性需求</div>
+            <div class="d">开发成本、交付进度、技术选型、遵循标准等方面的要求。这类最容易被归错类。</div>
+          </div>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>"开发成本、交付进度、技术选型、遵循标准"属于<b>开发约束性需求</b>，不是功能性、不是性能、也不是质量方面。</p>
+        </div>
+
+        <h3>3.7 获取需求的六种方式</h3>
+        <p>访谈和会议、调查问卷、现场观摩、分析业务资料、软件原型、群体化方法（如头脑风暴、联合应用开发 JAD）。</p>
+        <p>答题时至少写四种，最好按"<b>问人 → 问众人 → 看现场 → 查资料 → 做原型 → 集体讨论</b>"的逻辑组织。</p>
+
+        <h3>3.8 需求分析可用的工具</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>工具</th><th>用途</th><th>可用于需求分析</th></tr></thead>
+            <tbody>
+              <tr><td data-th="工具">数据流图 DFD</td><td data-th="用途">描述数据在系统中的流动与加工</td><td class="tag-y" data-th="可用于需求分析">✓ 适用</td></tr>
+              <tr><td data-th="工具">数据词典</td><td data-th="用途">定义 DFD 中每个数据流、数据项的含义</td><td class="tag-y" data-th="可用于需求分析">✓ 适用</td></tr>
+              <tr><td data-th="工具">状态转换图</td><td data-th="用途">描述系统或对象的状态变化</td><td class="tag-y" data-th="可用于需求分析">✓ 适用</td></tr>
+              <tr><td data-th="工具">E-R 图</td><td data-th="用途">从数据角度建立信息模型</td><td class="tag-y" data-th="可用于需求分析">✓ 适用</td></tr>
+              <tr><td data-th="工具">PAD 图（问题分析图）</td><td data-th="用途">描述程序的详细处理逻辑</td><td class="tag-n" data-th="可用于需求分析">✗ 不适用</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p><b>PAD 图不适用于需求分析</b>——它是<b>详细设计</b>阶段的工具，用来描述程序内部逻辑。这是本题库出现两次的高频点（第 20、51 题）。</p>
+        </div>
+
+        <h3>3.9 为什么需求分析大量使用图形工具</h3>
+        <p>常见错误说法是"因为图形信息量大，便于描述规模大的软件系统"。<b>这是错的。</b></p>
+        <p>正确理解：图形工具的价值在于<b>直观、易于理解、便于开发方与用户之间交流确认</b>。规模大的系统恰恰不能靠一张图说清，而要分层、分视图描述。</p>
+
+        <h3>3.10 需求工具应具备的能力</h3>
+        <p>好的需求分析工具应能保证需求的正确性，即验证需求的<b>一致性、完整性、现实性、有效性</b>——四个词要记住，判断题常考。</p>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="16">16</button>
+            <button class="qchip" data-q="17">17</button>
+            <button class="qchip" data-q="18">18</button>
+            <button class="qchip" data-q="19">19</button>
+            <button class="qchip" data-q="20">20</button>
+            <button class="qchip" data-q="21">21</button>
+            <button class="qchip" data-q="22">22</button>
+            <button class="qchip" data-q="23">23</button>
+            <button class="qchip" data-q="24">24</button>
+            <button class="qchip" data-q="25">25</button>
+            <button class="qchip" data-q="26">26</button>
+            <button class="qchip" data-q="27">27</button>
+            <button class="qchip" data-q="28">28</button>
+            <button class="qchip" data-q="63">63</button>
+            <button class="qchip" data-q="71">71</button>
+            <button class="qchip" data-q="81">81</button>
+            <button class="qchip" data-q="94">94</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4 ================= -->
+    <section class="sec" id="s4" data-title="结构化分析">
+      <div class="sec-head">
+        <div class="sec-no">4</div>
+        <div>
+          <div class="sec-t">结构化分析</div>
+          <div class="sec-sub">自顶向下、逐层分解，用"数据流"看系统</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>4.1 结构化分析的核心思想</h3>
+        <p>结构化分析（SA）把系统看成一堆<b>加工</b>和流动的<b>数据</b>。它不问"有哪些对象"，而问"数据从哪里来、经过什么处理、到哪里去"。方法上是<b>自顶向下、逐层分解</b>：先画一张最粗的顶层图，再一层层细化。</p>
+
+        <h3>4.2 三大描述手段</h3>
+        <div class="cards">
+          <div class="mini-card">
+            <div class="t">数据流图 DFD <span class="badge">骨架</span></div>
+            <div class="d">画出系统的数据流动与加工过程，是结构化分析的主体。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">数据词典 <span class="badge">注释</span></div>
+            <div class="d">精确定义 DFD 中每个数据流、数据项、数据存储的含义与组成。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">加工说明 <span class="badge">细节</span></div>
+            <div class="d">说明 DFD 中每个加工"具体怎么算"，常用判定表、判定树、结构化语言。</div>
+          </div>
+        </div>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>结构化分析 = DFD（图）+ 数据词典（词）+ 加工说明（逻辑），三者缺一不可。</p>
+        </div>
+
+        <h3>4.3 DFD 的四种基本符号</h3>
+        <figure>
+          <svg viewBox="0 0 640 120" width="640" height="120" role="img" aria-label="DFD 四种基本符号">
+            <defs>
+              <marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="hsl(var(--muted-fg))"/>
+              </marker>
+            </defs>
+            <!-- 外部实体 -->
+            <rect class="dgm-box" x="16" y="34" width="82" height="40" rx="3"/>
+            <text class="dgm-t" x="57" y="59" text-anchor="middle">外部实体</text>
+            <text class="dgm-s" x="57" y="94" text-anchor="middle">矩形</text>
+
+            <!-- 加工 -->
+            <circle class="dgm-box" cx="178" cy="54" r="30"/>
+            <text class="dgm-t" x="178" y="58" text-anchor="middle">加工</text>
+            <text class="dgm-s" x="178" y="94" text-anchor="middle">圆 / 圆角框</text>
+
+            <!-- 数据存储 -->
+            <path class="dgm-box" d="M246 36 L360 36 M246 36 L246 72 L360 72 L360 36"/>
+            <text class="dgm-t" x="303" y="59" text-anchor="middle">数据存储</text>
+            <text class="dgm-s" x="303" y="94" text-anchor="middle">开口矩形</text>
+
+            <!-- 数据流 -->
+            <path class="dgm-arrow" d="M404 54 L516 54" marker-end="url(#ar3)"/>
+            <text class="dgm-t" x="460" y="45" text-anchor="middle">数据流</text>
+            <text class="dgm-s" x="460" y="94" text-anchor="middle">带箭头连线</text>
+
+            <text class="dgm-s" x="620" y="112" text-anchor="end">四个要素：加工 · 数据流 · 数据存储 · 外部实体</text>
+          </svg>
+          <figcaption>DFD 只描述"逻辑"，不描述"物理"——不说用什么数据库、什么硬件</figcaption>
+        </figure>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>DFD 四要素的准确表述是<b>加工、数据流、数据存储、外部实体</b>。选项里常混入"输入、输出、变换"来干扰——那些是描述动作的词，不是 DFD 的符号类别。</p>
+        </div>
+
+        <h3>4.4 分层 DFD</h3>
+        <p>大型系统的 DFD 要分层：</p>
+        <ol class="tight">
+          <li><b>顶层图（0 层）</b>：整个系统是一个加工，画出与外部实体的数据往来。</li>
+          <li><b>1 层图</b>：把顶层那个加工拆成几个主要子加工。</li>
+          <li><b>2 层图及以下</b>：继续拆解，直到每个加工都足够简单、能用加工说明写清。</li>
+        </ol>
+        <p>分层要求<b>父子平衡</b>：子图的所有输入输出必须与父图中对应加工的输入输出一致。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「分层的 DFD 图可以用于可行性研究阶段，描述系统的物理结构」是<b>错的</b>。两个错：DFD 用于<b>需求分析</b>不是可行性研究；DFD 描述<b>逻辑结构</b>不是物理结构。</p>
+        </div>
+
+        <h3>4.5 E-R 图：从数据角度看系统</h3>
+        <p>信息建模方法是从<b>数据</b>的角度建立信息模型，最常用的描述工具就是 <b>E-R 图</b>（实体-联系图）。</p>
+        <p>E-R 图三个基本成分：<b>实体</b>（矩形）、<b>属性</b>（椭圆）、<b>联系</b>（菱形）。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>E-R 图的基本成分是<b>实体、属性、关系</b>。「数据」「对象」「控制」都不是 E-R 图的成分。</p>
+        </div>
+
+        <h4>怎么判断联系的基数</h4>
+        <div class="tw">
+          <table>
+            <thead><tr><th>类型</th><th>判断方法</th><th>例子</th></tr></thead>
+            <tbody>
+              <tr><td data-th="类型">1 : 1</td><td data-th="判断方法">A 的一个实例只对应 B 的一个实例，反之亦然</td><td data-th="例子">班级 ↔ 班长</td></tr>
+              <tr><td data-th="类型">1 : n</td><td data-th="判断方法">A 的一个实例对应多个 B，但 B 的一个实例只对应一个 A</td><td data-th="例子">工厂 → 职工（每名职工只在一个工厂工作）</td></tr>
+              <tr><td data-th="类型">m : n</td><td data-th="判断方法">双向都是多个</td><td data-th="例子">工厂 ↔ 产品（产品可在多厂生产）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <div class="lbl">画图技巧</div>
+          <p><b>联系上的属性</b>要挂在联系上，不能挂到实体上。判断依据：这个属性是不是"只有两者确定后才有意义"。例如"聘期、工资"只有"某工厂聘用某职工"时才存在，所以挂在"聘用"联系上；"数量"只有"某工厂生产某产品"时才存在，所以挂在"生产"联系上。</p>
+        </div>
+
+        <h3>4.6 状态图的初态与终态</h3>
+        <p>一张状态图里：<b>初态只能有一个</b>，<b>终态可以没有，也可以有多个</b>。</p>
+        <p>为什么？因为一个对象总得从某个确定的地方开始；但结束时可能有多种收场方式（正常完成、异常中止、超时退出等），所以终态可以多个。</p>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="51">51</button>
+            <button class="qchip" data-q="52">52</button>
+            <button class="qchip" data-q="53">53</button>
+            <button class="qchip" data-q="54">54</button>
+            <button class="qchip" data-q="55">55</button>
+            <button class="qchip" data-q="56">56</button>
+            <button class="qchip" data-q="57">57</button>
+            <button class="qchip" data-q="58">58</button>
+            <button class="qchip" data-q="59">59</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5 ================= -->
+    <section class="sec" id="s5" data-title="面向对象基础">
+      <div class="sec-head">
+        <div class="sec-no">5</div>
+        <div>
+          <div class="sec-t">面向对象基础</div>
+          <div class="sec-sub">对象、类、封装、继承、多态、消息——这六个词撑起整门课</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>5.1 对象的三要素</h3>
+        <p>对象是类的实例。一个对象由三部分组成：</p>
+        <div class="cards">
+          <div class="mini-card">
+            <div class="t">标识 <span class="badge">identity</span></div>
+            <div class="d">这个对象"是谁"。即使两个对象的属性完全相同，它们也是不同对象——标识区分它们。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">属性 <span class="badge">state</span></div>
+            <div class="d">对象"有什么"。也叫状态、成员变量、数据成员。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">方法 <span class="badge">behavior</span></div>
+            <div class="d">对象"能做什么"。也叫操作、服务、成员函数。</div>
+          </div>
+        </div>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>对象 = 标识 + 属性 + 方法。三者缺一不可，最容易漏的是"标识"。</p>
+        </div>
+
+        <h3>5.2 面向对象的四大特征</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>特征</th><th>一句话解释</th><th>关键点</th></tr></thead>
+            <tbody>
+              <tr><td data-th="特征"><b>封装</b></td><td data-th="一句话解释">把属性和操作捆在一起，内部信息对外隐藏</td><td data-th="关键点">外界只能通过<b>有限的接口</b>访问</td></tr>
+              <tr><td data-th="特征"><b>继承</b></td><td data-th="一句话解释">子类自动获得父类的全部描述（数据和操作）</td><td data-th="关键点">是类层次结构"共享"的机制</td></tr>
+              <tr><td data-th="特征"><b>多态</b></td><td data-th="一句话解释">同一消息发给不同对象，产生不同的响应</td><td data-th="关键点">依赖继承与接口，实现"一接口多实现"</td></tr>
+              <tr><td data-th="特征"><b>对象唯一性</b></td><td data-th="一句话解释">每个对象都有唯一标识，即使状态相同也是不同对象</td><td data-th="关键点">常被漏掉，但教材明确列出</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「过程调用」<b>不是</b>面向对象的特征。面向对象用<b>消息传递</b>，不是过程调用——这是范式差异的核心。</p>
+        </div>
+
+        <h3>5.3 封装讲清楚</h3>
+        <p>封装的完整定义：把对象的<b>属性和操作结合在一起</b>，构成一个独立的对象，<b>其内部信息对外界是隐藏的</b>，外界只能通过<b>有限的接口</b>与对象发生联系。</p>
+        <p>三个关键词不能少：捆绑、隐藏、接口。</p>
+        <div class="note">
+          <div class="lbl">类比</div>
+          <p>自动售货机：你只能投币、按按钮（接口），看不到也碰不到里面的机械结构（隐藏）。它把"收钱、找零、出货"这些操作和"库存"这些状态捆在一起（捆绑）。</p>
+        </div>
+
+        <h3>5.4 继承讲清楚</h3>
+        <p>继承性：一个类的上层可以有父类，下层可以有子类，形成<b>层次结构</b>。这个层次结构的重要性质是——<b>一个类获得其父类的全部描述（数据和操作）</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「继承性是父类和子类之间共享<b>数据结构和消息</b>的机制」是<b>错的</b>。继承共享的是<b>数据结构和操作</b>，不是"消息"。消息是对象间通信的方式，不是继承的内容。</p>
+        </div>
+
+        <h3>5.5 消息传递</h3>
+        <p>对象之间通过<b>消息</b>通信。你要改变一个对象的属性，不能直接改，必须<b>向它发送消息</b>，由它自己的方法去改。</p>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>改属性必须通过消息传递。这是封装的必然结果——你不能绕过接口。</p>
+        </div>
+
+        <h3>5.6 类与对象的关系</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th></th><th>类</th><th>对象</th></tr></thead>
+            <tbody>
+              <tr><td data-th="">本质</td><td data-th="类">抽象、模板、蓝图</td><td data-th="对象">具体、实例、实体</td></tr>
+              <tr><td data-th="">关系</td><td colspan="2" data-th="关系">对象是类的<b>实例</b>；类是创建对象的<b>模板</b></td></tr>
+              <tr><td data-th="对象">定义内容</td><td data-th="">定义一组<b>方法</b>和属性</td><td data-th="类">拥有具体的属性值</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「类是对象的实例，对象是生成类的模板」——<b>完全说反了</b>。正确说法是：<b>对象是类的实例，类是生成对象的模板</b>。这是判断题的经典倒装陷阱。</p>
+        </div>
+
+        <h3>5.7 封装粒度：对象 vs 类</h3>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「类封装比对象封装更具体、更细致」是<b>错的</b>。对象是具体的实例，<b>对象封装比类封装更具体、更细致</b>。类只是抽象的模板。</p>
+        </div>
+
+        <h3>5.8 面向对象程序设计的基本机制</h3>
+        <p>三个基本机制：<b>继承</b>、<b>消息</b>、<b>方法</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「结构」<b>不是</b>面向对象程序设计的基本机制。别把"数据结构"或"程序结构"混进来。</p>
+        </div>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="29">29</button>
+            <button class="qchip" data-q="30">30</button>
+            <button class="qchip" data-q="32">32</button>
+            <button class="qchip" data-q="33">33</button>
+            <button class="qchip" data-q="35">35</button>
+            <button class="qchip" data-q="36">36</button>
+            <button class="qchip" data-q="37">37</button>
+            <button class="qchip" data-q="43">43</button>
+            <button class="qchip" data-q="45">45</button>
+            <button class="qchip" data-q="46">46</button>
+            <button class="qchip" data-q="87">87</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 ================= -->
+    <section class="sec" id="s6" data-title="类间关系">
+      <div class="sec-head">
+        <div class="sec-no">6</div>
+        <div>
+          <div class="sec-t">类与类之间的六种关系</div>
+          <div class="sec-sub">依赖、关联、聚合、组合、泛化、实现——按耦合强度从弱到强记</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <figure>
+          <svg viewBox="0 0 680 210" width="680" height="210" role="img" aria-label="类间六种关系">
+            <text class="dgm-s" x="8" y="14">弱 ← 耦合强度 → 强</text>
+            <path class="dgm-arrow" d="M8 22 L300 22" marker-end="url(#ar1)"/>
+
+            <rect class="dgm-box" x="8" y="42" width="100" height="52" rx="7"/>
+            <text class="dgm-t" x="58" y="63" text-anchor="middle">依赖</text>
+            <text class="dgm-s" x="58" y="79" text-anchor="middle">临时、非结构化</text>
+
+            <rect class="dgm-box" x="122" y="42" width="100" height="52" rx="7"/>
+            <text class="dgm-t" x="172" y="63" text-anchor="middle">关联</text>
+            <text class="dgm-s" x="172" y="79" text-anchor="middle">结构化连接</text>
+
+            <rect class="dgm-box" x="236" y="42" width="100" height="52" rx="7"/>
+            <text class="dgm-t" x="286" y="63" text-anchor="middle">聚合</text>
+            <text class="dgm-s" x="286" y="79" text-anchor="middle">整体-部分，可分离</text>
+
+            <rect class="dgm-box" x="350" y="42" width="100" height="52" rx="7"/>
+            <text class="dgm-t" x="400" y="63" text-anchor="middle">组合</text>
+            <text class="dgm-s" x="400" y="79" text-anchor="middle">同生共死</text>
+
+            <rect class="dgm-box" x="464" y="42" width="100" height="52" rx="7"/>
+            <text class="dgm-t" x="514" y="63" text-anchor="middle">泛化</text>
+            <text class="dgm-s" x="514" y="79" text-anchor="middle">一般-特殊（继承）</text>
+
+            <rect class="dgm-box" x="578" y="42" width="94" height="52" rx="7"/>
+            <text class="dgm-t" x="625" y="63" text-anchor="middle">实现</text>
+            <text class="dgm-s" x="625" y="79" text-anchor="middle">类对接口</text>
+
+            <text class="dgm-s" x="8" y="124">聚合 / 组合都是关联的特例，都表达"整体—部分"；泛化 / 实现是"继承类"关系，不是对象间的连接。</text>
+            <text class="dgm-s" x="8" y="144">组合是聚合的一种形式：整体与部分有很强的归属关系和一致的生存期。</text>
+            <text class="dgm-s" x="8" y="164">判断聚合还是组合，问一句：整体没了，部分还能独立存在吗？能 → 聚合；不能 → 组合。</text>
+            <text class="dgm-s" x="8" y="184">判断整体-部分还是分类，问一句：是"有一个"还是"是一种"？有一个 → 整体部分；是一种 → 分类/泛化。</text>
+          </svg>
+          <figcaption>六种关系的完整清单与辨析口诀</figcaption>
+        </figure>
+
+        <h3>6.1 逐个说清</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>关系</th><th>语义</th><th>生活例子</th></tr></thead>
+            <tbody>
+              <tr><td data-th="关系"><b>依赖</b></td><td data-th="语义">"非结构化"的、短暂的关系，某个对象会影响另一个对象的行为或服务</td><td data-th="生活例子">人使用计算器算账——用完就不依赖了</td></tr>
+              <tr><td data-th="关系"><b>关联</b></td><td data-th="语义">"结构化"的关系，描述对象之间长期稳定的连接</td><td data-th="生活例子">老师与课程（老师讲授课程）</td></tr>
+              <tr><td data-th="关系"><b>聚合</b></td><td data-th="语义">特殊的关联，强调整体与部分的从属；<b>部分可独立存在</b></td><td data-th="生活例子">汽车与发动机、计算机与显示器</td></tr>
+              <tr><td data-th="关系"><b>组合</b></td><td data-th="语义">聚合的一种形式，整体与部分有<b>很强归属关系和一致生命期</b></td><td data-th="生活例子">人与心脏——人没了心脏无法独立存在</td></tr>
+              <tr><td data-th="关系"><b>泛化</b></td><td data-th="语义">与类间<b>继承</b>类似，表达一般与特殊</td><td data-th="生活例子">学生 ← 本科生（本科生是一种学生）</td></tr>
+              <tr><td data-th="关系"><b>实现</b></td><td data-th="语义">针对<b>类与接口</b>的关系</td><td data-th="生活例子">ArrayList 实现 List 接口</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>六种关系：依赖、关联、聚合、组合、泛化、实现。聚合/组合是关联的特例，泛化/实现是继承类关系。</p>
+        </div>
+
+        <h3>6.2 三个高频辨析</h3>
+        <h4>① 汽车有发动机 → 整体与部分</h4>
+        <p>这是"整体—部分"关系（具体说是聚合），不是"分类"，也不是"一般与具体"。</p>
+        <p>判断口诀：<b>"有一个"是整体部分，"是一种"是分类/泛化。</b></p>
+        <ul class="tight">
+          <li>汽车<b>有一个</b>发动机 → 整体与部分 ✓</li>
+          <li>汽车<b>是一种</b>交通工具 → 分类/泛化</li>
+        </ul>
+
+        <h4>② 关联是建立什么之间的关系</h4>
+        <p>关联是建立<b>类</b>之间的关系。注意题目问的是"关联"，答案落在"类"，不是"对象"、不是"功能"、不是"属性"。</p>
+
+        <h4>③ 聚合 vs 组合的判断</h4>
+        <p>问一句：<b>整体销毁了，部分还能独立存在吗？</b></p>
+        <ul class="tight">
+          <li>能 → 聚合（汽车报废了，发动机还能拆下来用）</li>
+          <li>不能 → 组合（人没了，心脏作为器官也就失去意义）</li>
+        </ul>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="13">13</button>
+            <button class="qchip" data-q="31">31</button>
+            <button class="qchip" data-q="34">34</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7 ================= -->
+    <section class="sec" id="s7" data-title="UML 与建模图">
+      <div class="sec-head">
+        <div class="sec-no">7</div>
+        <div>
+          <div class="sec-t">UML 与常用建模图</div>
+          <div class="sec-sub">九种图各自的用途，是选择题最密集的考点</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>7.1 UML 到底是什么</h3>
+        <p>UML 是<b>建模语言</b>，是<b>一种标准的表示</b>。它规定了"用什么符号画图"，但<b>不规定"按什么步骤开发"</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错（两个高频判断）</div>
+          <ul>
+            <li>「UML 是一种建模语言，是一种标准的表示，<b>是一种方法</b>」→ <b>错</b>。UML 不是方法，它不告诉你开发流程。</li>
+            <li>「UML 语言支持面向对象的主要概念，并<b>与具体的开发过程相关</b>」→ <b>错</b>。UML 与开发过程<b>无关</b>，可以配瀑布，也可以配敏捷。</li>
+          </ul>
+        </div>
+
+        <h3>7.2 UML 支持哪些建模方式</h3>
+        <p>支持：<b>静态建模</b>、<b>动态建模</b>、<b>功能建模</b>。</p>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>UML <b>不支持"模块化建模"</b>。这是一个纯记忆点，考试直接考"以下哪个不是 UML 支持的建模方式"。</p>
+        </div>
+
+        <h3>7.3 常用图一览</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>图</th><th>类别</th><th>描述什么</th><th>关键词</th></tr></thead>
+            <tbody>
+              <tr><td data-th="图"><b>类图</b></td><td data-th="类别">结构（静态）</td><td data-th="描述什么">系统中的类、类的属性方法、类与类的关系</td><td data-th="关键词">静态结构</td></tr>
+              <tr><td data-th="图"><b>对象图</b></td><td data-th="类别">结构（静态）</td><td data-th="描述什么">某一时刻的对象快照</td><td data-th="关键词">实例快照</td></tr>
+              <tr><td data-th="图"><b>包图</b></td><td data-th="类别">结构（静态）</td><td data-th="描述什么">模型元素的组织分组</td><td data-th="关键词">分组</td></tr>
+              <tr><td data-th="图"><b>构件图</b></td><td data-th="类别">结构（静态）</td><td data-th="描述什么">软件构件的组织与依赖</td><td data-th="关键词">构件</td></tr>
+              <tr><td data-th="图"><b>部署图</b></td><td data-th="类别">结构（静态）</td><td data-th="描述什么">硬件<b>物理拓扑</b>结构，以及其上执行的软件</td><td data-th="关键词">物理部署</td></tr>
+              <tr><td data-th="图"><b>用例图</b></td><td data-th="类别">行为（动态）</td><td data-th="描述什么">从<b>用户视角</b>描述系统功能</td><td data-th="关键词">用户视角、功能</td></tr>
+              <tr><td data-th="图"><b>顺序图</b></td><td data-th="类别">行为（动态）</td><td data-th="描述什么">交互对象间传递<b>消息的时间顺序</b></td><td data-th="关键词">消息时序</td></tr>
+              <tr><td data-th="图"><b>协作图 / 通信图</b></td><td data-th="类别">行为（动态）</td><td data-th="描述什么">对象间的协作关系（弱化时间轴）</td><td data-th="关键词">协作</td></tr>
+              <tr><td data-th="图"><b>状态图</b></td><td data-th="类别">行为（动态）</td><td data-th="描述什么">单个对象在生命周期内的状态与迁移</td><td data-th="关键词">单对象、状态迁移</td></tr>
+              <tr><td data-th="图"><b>活动图</b></td><td data-th="类别">行为（动态）</td><td data-th="描述什么">动作及其结果，工作流 / 控制流</td><td data-th="关键词">工作流</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>类图看结构，用例看功能，顺序看时序，状态看单对象，活动看流程，部署看硬件。</p>
+        </div>
+
+        <h3>7.4 四个最容易混的图</h3>
+        <div class="cards">
+          <div class="mini-card">
+            <div class="t">类图</div>
+            <div class="d"><b>静态</b>结构。说它"描述动态结构"就是错的。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">用例图</div>
+            <div class="d">从<b>用户使用系统的角度</b>描述功能。不是从开发者角度。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">顺序图</div>
+            <div class="d">重点在<b>消息序列</b>（时间顺序），不是对象结构。</div>
+          </div>
+          <div class="mini-card">
+            <div class="t">活动图</div>
+            <div class="d">描述"完成了什么工作"的<b>控制流</b>。说它"着重描述操作实现中完成的工作以及用例实例或类中的活动"——注意这句话本身在教材里表述有差异，考试时以"活动图=工作流/控制流"为准。</div>
+          </div>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「类图……是对系统<b>动态</b>结构的描述」→ <b>错</b>。类图描述<b>静态</b>结构。</p>
+        </div>
+
+        <h3>7.5 用例之间的关系</h3>
+        <p>用例之间正确的三种关系是：</p>
+        <ul>
+          <li><b>包含（include）</b>：多个用例都必然要用到的公共行为，抽成一个被包含的用例。如"登录、购票、退票、改签"都包含"支付"。</li>
+          <li><b>扩展（extend）</b>：在特定条件下才额外发生的可选行为。如"查询书籍"可被"修改书籍信息"扩展。</li>
+          <li><b>泛化（generalization）</b>：用例之间的一般与特殊关系。</li>
+        </ul>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「用例之间有扩展、<b>使用</b>和<b>组合</b>等几种关系」→ <b>错</b>。"使用"和"组合"不是用例关系的标准名称。正确是<b>包含、扩展、泛化</b>。</p>
+        </div>
+
+        <h3>7.6 UML 应用在哪种开发方法</h3>
+        <p>UML 主要应用于<b>基于对象的面向对象的方法</b>。不是结构化方法、不是原型化方法、不是数据流方法。</p>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="38">38</button>
+            <button class="qchip" data-q="39">39</button>
+            <button class="qchip" data-q="40">40</button>
+            <button class="qchip" data-q="41">41</button>
+            <button class="qchip" data-q="42">42</button>
+            <button class="qchip" data-q="44">44</button>
+            <button class="qchip" data-q="47">47</button>
+            <button class="qchip" data-q="48">48</button>
+            <button class="qchip" data-q="49">49</button>
+            <button class="qchip" data-q="50">50</button>
+            <button class="qchip" data-q="79">79</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8 ================= -->
+    <section class="sec" id="s8" data-title="面向对象分析 OOA">
+      <div class="sec-head">
+        <div class="sec-no">8</div>
+        <div>
+          <div class="sec-t">面向对象分析（OOA）</div>
+          <div class="sec-sub">三模型体系是这一章的骨架，几乎每题都绕不开</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>8.1 三大模型</h3>
+        <figure>
+          <svg viewBox="0 0 660 200" width="660" height="200" role="img" aria-label="OOA 三模型">
+            <rect class="dgm-box" x="16" y="30" width="180" height="86" rx="9" stroke-width="2"/>
+            <text class="dgm-t" x="106" y="53" text-anchor="middle">对象模型</text>
+            <text class="dgm-s" x="106" y="72" text-anchor="middle">描述系统的静态结构</text>
+            <text class="dgm-s" x="106" y="89" text-anchor="middle">工具：类图</text>
+            <text class="dgm-s" x="106" y="106" text-anchor="middle" style="fill:hsl(var(--red));font-weight:700">★ 核心模型</text>
+
+            <rect class="dgm-box" x="240" y="30" width="180" height="86" rx="9"/>
+            <text class="dgm-t" x="330" y="53" text-anchor="middle">动态模型</text>
+            <text class="dgm-s" x="330" y="72" text-anchor="middle">描述系统的控制逻辑</text>
+            <text class="dgm-s" x="330" y="89" text-anchor="middle">工具：状态图 + 事件追踪图</text>
+            <text class="dgm-s" x="330" y="106" text-anchor="middle">关注时序与状态改变</text>
+
+            <rect class="dgm-box" x="464" y="30" width="180" height="86" rx="9"/>
+            <text class="dgm-t" x="554" y="53" text-anchor="middle">功能模型</text>
+            <text class="dgm-s" x="554" y="72" text-anchor="middle">描述系统做什么</text>
+            <text class="dgm-s" x="554" y="89" text-anchor="middle">工具：数据流图 DFD</text>
+            <text class="dgm-s" x="554" y="106" text-anchor="middle">DFD 形成层次结构</text>
+
+            <path class="dgm-arrow" d="M198 73 L238 73" marker-end="url(#ar1)"/>
+            <path class="dgm-arrow" d="M422 73 L462 73" marker-end="url(#ar1)"/>
+
+            <text class="dgm-s" x="16" y="146">三者关系：对象模型是基础，动态模型和功能模型都建立在对象模型之上。</text>
+            <text class="dgm-s" x="16" y="166">对象模型回答"系统里有哪些东西"，动态模型回答"它们怎么变"，功能模型回答"它们做什么"。</text>
+            <text class="dgm-s" x="16" y="186">三模型名称必须记准：对象 / 动态 / 功能。不是"数据模型""E-R 模型""应用模型"。</text>
+          </svg>
+          <figcaption>OOA 三模型及其描述工具——这一张图覆盖了大量选择题</figcaption>
+        </figure>
+
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>三模型 = 对象（核心，类图）+ 动态（状态图、事件追踪图）+ 功能（DFD）。</p>
+        </div>
+
+        <h3>8.2 高频判断点</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>说法</th><th>对错</th><th>正确表述</th></tr></thead>
+            <tbody>
+              <tr><td data-th="说法">面向对象分析的首要工作是建立动态模型</td><td class="tag-n" data-th="对错">错</td><td data-th="正确表述">首要工作是建立<b>对象模型</b></td></tr>
+              <tr><td data-th="说法">三模型中核心模型是功能模型</td><td class="tag-n" data-th="对错">错</td><td data-th="正确表述">核心是<b>对象模型</b></td></tr>
+              <tr><td data-th="说法">对象模型的描述工具是状态图</td><td class="tag-n" data-th="对错">错</td><td data-th="正确表述">对象模型用<b>类图</b>；状态图属于动态模型</td></tr>
+              <tr><td data-th="说法">模型是对现实的简化，建模是为了更好理解系统</td><td class="tag-y" data-th="对错">对</td><td data-th="正确表述">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.3 动态模型的细节</h3>
+        <p>动态模型着重于系统的<b>控制逻辑</b>，包括两个图：</p>
+        <ul>
+          <li><b>事件追踪图</b>：描述事件之间的先后与因果</li>
+          <li><b>状态图</b>：描述对象的状态与迁移</li>
+        </ul>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「动态模型中每张状态图表示<b>有关联的若干个类</b>的动态行为」→ <b>错</b>。每张状态图表示<b>某一个类</b>的动态行为。状态图是"单对象"视角。</p>
+        </div>
+
+        <h3>8.4 功能模型的层次结构</h3>
+        <p>功能模型中所有的<b>数据流图</b>往往形成一个层次结构。在这个层次结构中，<b>一个数据流图的过程可以由下一层数据流图做进一步说明</b>。</p>
+        <p>这就是"自顶向下、逐层分解"在功能模型里的体现。</p>
+
+        <h3>8.5 OOA 的完整过程（简答必背）</h3>
+        <ol>
+          <li><b>找参与者</b>：找到系统的操作者，即用例的参与者，把参与者执行的每一个系统功能都看做一个用例。</li>
+          <li><b>定用例</b>：确定系统的所有用例。</li>
+          <li><b>识别对象和类</b>：先找出所有候选类，再从候选类中剔除与问题域无关的、非本质的东西。类可划分为<b>边界类、控制类、实体类</b>。</li>
+          <li><b>分析类之间的关系</b>。</li>
+          <li><b>识别动态交互行为</b>：明确对象、类和层次关系后，进一步识别对象之间响应外部事件或操作的工作过程。</li>
+          <li><b>建模与评审</b>：把需求分析结果用多种模型图表示出来，并对其评审。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">答题技巧</div>
+          <p>这六步按"<b>人 → 事 → 物 → 关系 → 交互 → 出图</b>"的顺序记，一条不漏地写出来就能拿满分。三类类的划分（边界/控制/实体）是加分点，别忘。</p>
+        </div>
+
+        <h3>8.6 对象模型建模实例</h3>
+        <p>以"图书馆馆藏出版物"为例：书、杂志、小册子、录像带、CD、录音图书、报纸都有共同属性（名称、出版者、获得日期、目录编号、借出状态、借出限制）和共同服务（借出、收回）。</p>
+        <p>正确做法：<b>抽象出一个公共基类"馆藏出版物"</b>，把这些共同属性和操作放在基类里，各种具体出版物类<b>继承</b>它，各自定义特有的属性。</p>
+        <div class="key">
+          <div class="lbl">建模思路</div>
+          <p>看到"多种东西有共同属性和操作"→ 抽公共父类 + 继承。这是对象模型建模最常用的手法。</p>
+        </div>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="1">1</button>
+            <button class="qchip" data-q="2">2</button>
+            <button class="qchip" data-q="3">3</button>
+            <button class="qchip" data-q="4">4</button>
+            <button class="qchip" data-q="5">5</button>
+            <button class="qchip" data-q="6">6</button>
+            <button class="qchip" data-q="7">7</button>
+            <button class="qchip" data-q="8">8</button>
+            <button class="qchip" data-q="9">9</button>
+            <button class="qchip" data-q="10">10</button>
+            <button class="qchip" data-q="11">11</button>
+            <button class="qchip" data-q="12">12</button>
+            <button class="qchip" data-q="14">14</button>
+            <button class="qchip" data-q="15">15</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9 ================= -->
+    <section class="sec" id="s9" data-title="软件设计">
+      <div class="sec-head">
+        <div class="sec-no">9</div>
+        <div>
+          <div class="sec-t">软件设计与体系结构</div>
+          <div class="sec-sub">概要设计定骨架，详细设计填血肉；分层是最常考的风格</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>9.1 概要设计 vs 详细设计</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th></th><th>概要设计</th><th>详细设计</th></tr></thead>
+            <tbody>
+              <tr><td data-th="">也叫</td><td data-th="概要设计">总体设计、结构设计</td><td data-th="详细设计">过程设计</td></tr>
+              <tr><td data-th="">解决</td><td data-th="概要设计">系统怎么划分模块、模块间怎么调用、用什么体系结构</td><td data-th="详细设计">每个模块内部怎么实现、用什么算法和数据结构</td></tr>
+              <tr><td data-th="">产出</td><td data-th="概要设计">软件结构图、模块说明、接口设计</td><td data-th="详细设计">流程图、PAD 图、伪代码、详细设计说明书</td></tr>
+              <tr><td data-th="">对应测试</td><td data-th="概要设计"><b>确认测试</b>（验证是否满足需求）</td><td data-th="详细设计">单元测试</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「与确认测试有关的软件开发阶段是」→ 答案是<b>概要设计</b>。因为确认测试验证的是"系统整体是否满足需求、模块划分与接口是否正确"，这是概要设计确定的。不要选"需求分析"——需求分析产生需求，确认测试的<b>依据</b>是需求，但与之对应的<b>开发阶段</b>是概要设计。</p>
+        </div>
+
+        <h3>9.2 体系结构风格</h3>
+        <div class="cards">
+          <div class="mini-card"><div class="t">分层</div><div class="d">上层调用下层，下层不依赖上层。最常用。</div></div>
+          <div class="mini-card"><div class="t">C/S</div><div class="d">客户端/服务器。客户端装软件，交互强。</div></div>
+          <div class="mini-card"><div class="t">B/S</div><div class="d">浏览器/服务器。免安装，易升级。</div></div>
+          <div class="mini-card"><div class="t">管道-过滤器</div><div class="d">数据流依次经过一串加工。适合批处理。</div></div>
+          <div class="mini-card"><div class="t">事件驱动</div><div class="d">事件触发响应。适合 GUI、消息系统。</div></div>
+          <div class="mini-card"><div class="t">MVC</div><div class="d">模型-视图-控制器分离。适合交互式应用。</div></div>
+        </div>
+
+        <h3>9.3 B/S 三层结构（简答万能模板）</h3>
+        <figure>
+          <svg viewBox="0 0 560 196" width="560" height="196" role="img" aria-label="B/S 三层结构">
+            <rect class="dgm-box" x="90" y="10" width="380" height="44" rx="8"/>
+            <text class="dgm-t" x="280" y="30" text-anchor="middle">表示层（界面层）</text>
+            <text class="dgm-s" x="280" y="45" text-anchor="middle">接收输入、展示结果 · 浏览器 / 客户端 / App</text>
+
+            <rect class="dgm-box" x="90" y="70" width="380" height="44" rx="8"/>
+            <text class="dgm-t" x="280" y="90" text-anchor="middle">业务逻辑层</text>
+            <text class="dgm-s" x="280" y="105" text-anchor="middle">核心业务规则 · 校验、计算、流程控制</text>
+
+            <rect class="dgm-box" x="90" y="130" width="380" height="44" rx="8"/>
+            <text class="dgm-t" x="280" y="150" text-anchor="middle">数据访问层（数据层）</text>
+            <text class="dgm-s" x="280" y="165" text-anchor="middle">数据存取与持久化 · 数据库、文件</text>
+
+            <path class="dgm-arrow" d="M280 56 L280 68" marker-end="url(#ar1)"/>
+            <path class="dgm-arrow" d="M280 116 L280 128" marker-end="url(#ar1)"/>
+          </svg>
+          <figcaption>上层调用下层，下层不依赖上层——这是"分层"的定义性约束</figcaption>
+        </figure>
+        <p><b>为什么选分层（四条理由，简答直接抄）：</b></p>
+        <ol class="tight">
+          <li>各层职责单一、<b>耦合度低</b>，便于维护和扩展。</li>
+          <li>终端多样（手机、平板、网页、设备）时，分层便于<b>多终端接入</b>。</li>
+          <li>数据与隐私集中在数据层，<b>利于统一安全控制</b>。</li>
+          <li>后续接入新功能（新传感器、新渠道）时，只需改动对应层，<b>易扩展</b>。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">答题公式</div>
+          <p>体系结构题 = <b>选型</b>（分层/B-S 三层）+ <b>画结构图</b> + <b>逐层说功能</b> + <b>给理由</b>。四样齐了就是满分答案，缺任何一样都扣分。</p>
+        </div>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="72">72</button>
+            <button class="qchip" data-q="75">75</button>
+            <button class="qchip" data-q="82">82</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10 ================= -->
+    <section class="sec" id="s10" data-title="软件测试与调试">
+      <div class="sec-head">
+        <div class="sec-no">10</div>
+        <div>
+          <div class="sec-t">软件测试与调试</div>
+          <div class="sec-sub">测试是"找错"，调试是"改错"——这一句区分了大部分考题</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>10.1 测试 vs 调试</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th></th><th>测试</th><th>调试</th></tr></thead>
+            <tbody>
+              <tr><td data-th="">目的</td><td data-th="测试"><b>发现</b>错误</td><td data-th="调试"><b>改正</b>错误</td></tr>
+              <tr><td data-th="">谁做</td><td data-th="测试">测试人员（独立于开发）</td><td data-th="调试">开发人员</td></tr>
+              <tr><td data-th="">是否可穷尽</td><td data-th="测试">理论上不可穷尽</td><td data-th="调试">针对已发现的错误定位修复</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>测试的目的是发现错误，调试的目的是改正错误。题目问"软件调试的目的"，答"改正错误"。</p>
+        </div>
+
+        <h3>10.2 两条重要认知</h3>
+        <ul>
+          <li><b>测试没发现错误 ≠ 软件质量高</b>。只能说明"在已设计的测试用例下没暴露问题"，软件<b>可能还有错误没被发现</b>。</li>
+          <li><b>测试不能证明软件正确</b>。测试是抽样验证，不是数学证明。</li>
+        </ul>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「软件测试没发现错误说明软件的质量高 / 可以交付 / 证明软件是正确的」——三个都<b>错</b>。唯一正确的是"软件可能有错误还没被发现"。</p>
+        </div>
+
+        <h3>10.3 测试的四个层次</h3>
+        <ol class="tight">
+          <li><b>单元测试</b>：测单个模块/函数，多用白盒。</li>
+          <li><b>集成测试</b>：测模块组装后的接口与协作。</li>
+          <li><b>确认测试</b>：验证系统是否满足需求（与概要设计对应）。</li>
+          <li><b>系统测试</b>：在真实环境中整体测试（性能、安全、兼容）。</li>
+        </ol>
+
+        <h3>10.4 白盒覆盖标准</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>覆盖标准</th><th>要求</th><th>强度</th></tr></thead>
+            <tbody>
+              <tr><td data-th="覆盖标准">语句覆盖</td><td data-th="要求">每条可执行语句至少执行一次</td><td data-th="强度">最弱</td></tr>
+              <tr><td data-th="覆盖标准">判定覆盖（分支覆盖）</td><td data-th="要求">每个判定的真、假分支都至少走一次</td><td data-th="强度">中</td></tr>
+              <tr><td data-th="覆盖标准">条件覆盖</td><td data-th="要求">每个判定中每个条件的可能取值都至少出现一次</td><td data-th="强度">中</td></tr>
+              <tr><td data-th="覆盖标准"><b>路径覆盖</b></td><td data-th="要求">覆盖程序中<b>所有可能的执行路径</b></td><td data-th="强度">最强</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>路径覆盖怎么做（简答题）：</b>先数流程图上有多少条独立路径，再为每条路径设计一个输入，使程序恰好走这条路径。</p>
+        <div class="note">
+          <div class="lbl">以闰年程序为例</div>
+          <p>判定链是"能被 4 整除？→ 能被 100 整除？→ 能被 400 整除？"，三个判定产生 4 条路径。分别取 2000（闰年，走完三层）、2100（被 100 整除但不被 400 整除，非闰）、2012（被 4 整除但不被 100 整除，闰）、2013（不被 4 整除，非闰）即可覆盖全部 4 条路径。</p>
+        </div>
+
+        <h3>10.5 黑盒测试方法</h3>
+        <p>等价类划分、边界值分析、因果图、判定表、错误推测。黑盒不看代码，只看"输入→输出"是否符合规格。</p>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="76">76</button>
+            <button class="qchip" data-q="83">83</button>
+            <button class="qchip" data-q="84">84</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11 ================= -->
+    <section class="sec" id="s11" data-title="软件维护">
+      <div class="sec-head">
+        <div class="sec-no">11</div>
+        <div>
+          <div class="sec-t">软件维护</div>
+          <div class="sec-sub">四类维护靠"改的是什么"来区分，不要靠感觉</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>11.1 四类维护</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>类型</th><th>改什么</th><th>典型场景</th><th>判断关键词</th></tr></thead>
+            <tbody>
+              <tr><td data-th="类型"><b>完善性维护</b></td><td data-th="改什么">增加新功能、改进性能</td><td data-th="典型场景">公文系统增加"群发"功能</td><td data-th="判断关键词">新增功能、功能增强</td></tr>
+              <tr><td data-th="类型"><b>纠错性维护</b></td><td data-th="改什么">修复已发现的错误</td><td data-th="典型场景">用户报 bug，修掉</td><td data-th="判断关键词">修 bug、排错</td></tr>
+              <tr><td data-th="类型"><b>适应性维护</b></td><td data-th="改什么">适应外部环境变化</td><td data-th="典型场景">硬件升级、操作系统换代、数据库迁移</td><td data-th="判断关键词">环境变了、平台变了</td></tr>
+              <tr><td data-th="类型"><b>预防性维护</b></td><td data-th="改什么">为将来更好维护而改</td><td data-th="典型场景">重构、补充文档、优化结构</td><td data-th="判断关键词">为将来、提前、可维护性</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key">
+          <div class="lbl">一句话记住</div>
+          <p>加功能是完善，修错误是纠错，跟环境变是适应，为将来改是预防。</p>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>"因<b>硬件升级</b>而对系统进行升级"→ <b>适应性维护</b>，不是完善性。硬件变了是环境变化。<br>"<b>增加了</b>公文群发功能"→ <b>完善性维护</b>，不是适应性。加功能就是完善。</p>
+        </div>
+
+        <h3>11.2 提高可维护性的措施</h3>
+        <p>有效措施：</p>
+        <ul class="tight">
+          <li>建立质量保证制度</li>
+          <li>改进程序文档质量</li>
+          <li>明确软件质量标准</li>
+          <li>采用良好的设计方法与规范</li>
+        </ul>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>「<b>提供没有错误的程序</b>」<b>不是</b>提高可维护性的措施。理由很实在：没有错误的程序在工程上不存在，把它当措施是空话。这是典型的"听起来很对但实际不可能"的干扰项。</p>
+        </div>
+
+        <h3>11.3 面向维护的技术</h3>
+        <p>在软件开发阶段用来<b>减少错误、提高软件可维护性</b>的技术，属于<b>面向维护的技术</b>。</p>
+        <p>注意区分几个近义选项："预防性维护技术"是维护阶段的行为；"软件支援技术"是更宽泛的概念；"提供没有错误的程序"是空想。题干强调"开发阶段 + 减少错误 + 提高可维护性"，落点是"面向维护的技术"。</p>
+
+        <h3>11.4 软件缺陷的四种应对方法</h3>
+        <ol class="tight">
+          <li><b>预防缺陷</b>：通过规范、评审、测试左移，让缺陷少产生。</li>
+          <li><b>容忍缺陷</b>：设计容错机制，让系统带病可用（如降级、熔断、重试）。</li>
+          <li><b>发现缺陷</b>：通过测试、监控、日志、用户反馈尽早暴露。</li>
+          <li><b>修复缺陷</b>：定位根因并修复，同时补充回归用例防止复发。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">答题技巧</div>
+          <p>这四个词按"<b>防 → 忍 → 找 → 修</b>"的顺序记，逻辑是从事前到事后，写出来很顺。</p>
+        </div>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="64">64</button>
+            <button class="qchip" data-q="67">67</button>
+            <button class="qchip" data-q="80">80</button>
+            <button class="qchip" data-q="86">86</button>
+            <button class="qchip" data-q="91">91</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 12 ================= -->
+    <section class="sec" id="s12" data-title="敏捷开发">
+      <div class="sec-head">
+        <div class="sec-no">12</div>
+        <div>
+          <div class="sec-t">敏捷开发</div>
+          <div class="sec-sub">以代码为中心、以人为本、响应变化</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>12.1 敏捷的核心特征</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>特征</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td data-th="特征"><b>以代码为中心</b></td><td data-th="说明">相对于传统方法的"以文档为中心"。敏捷认为"可工作的软件"比"详尽的文档"更有价值。</td></tr>
+              <tr><td data-th="特征"><b>以人为本</b></td><td data-th="说明">强调个体和互动高于流程和工具，团队自组织。</td></tr>
+              <tr><td data-th="特征"><b>迭代增量</b></td><td data-th="说明">短周期交付可用软件，持续集成持续交付。</td></tr>
+              <tr><td data-th="特征"><b>响应变化</b></td><td data-th="说明">拥抱需求变更，而不是固守初期计划。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p>敏捷<b>不是</b>"以文档为中心"（那是传统重量级方法的特征），也<b>不是</b>简单的"以用户为中心"（那是产品视角，不是方法论层面的表述）。教材口径是<b>以代码为中心</b>。</p>
+        </div>
+
+        <h3>12.2 支持敏捷的技术与实践</h3>
+        <div class="cards">
+          <div class="mini-card"><div class="t">极限编程 XP</div><div class="d">结对编程、测试驱动开发 TDD、持续集成、小版本发布。</div></div>
+          <div class="mini-card"><div class="t">Scrum</div><div class="d">Sprint 迭代、每日站会、产品待办列表、回顾会。</div></div>
+          <div class="mini-card"><div class="t">看板 Kanban</div><div class="d">可视化流程、限制在制品数量。</div></div>
+          <div class="mini-card"><div class="t">模型驱动 MDA</div><div class="d">以模型为核心驱动开发，常与敏捷工具链结合。</div></div>
+        </div>
+        <div class="trap">
+          <div class="lbl">易错</div>
+          <p><b>结构化开发方法不是敏捷技术</b>。结构化方法强调阶段划分与文档，与敏捷的价值观相反。这是"以下哪个不是支持敏捷的技术"的标准答案。</p>
+        </div>
+
+        <h3>12.3 敏捷与传统方法的对比</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th></th><th>传统（瀑布为代表）</th><th>敏捷</th></tr></thead>
+            <tbody>
+              <tr><td data-th="">文档</td><td data-th="传统（瀑布为代表）">详尽、先行</td><td data-th="敏捷">够用即可、边做边补</td></tr>
+              <tr><td data-th="">需求</td><td data-th="传统（瀑布为代表）">前期确定，变更代价大</td><td data-th="敏捷">拥抱变化，滚动细化</td></tr>
+              <tr><td data-th="">交付</td><td data-th="传统（瀑布为代表）">末期一次性交付</td><td data-th="敏捷">小步快跑、持续交付</td></tr>
+              <tr><td data-th="">组织</td><td data-th="传统（瀑布为代表）">流程与分工驱动</td><td data-th="敏捷">自组织团队、个体互动</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="65">65</button>
+            <button class="qchip" data-q="88">88</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 13 ================= -->
+    <section class="sec" id="s13" data-title="简答题模板">
+      <div class="sec-head">
+        <div class="sec-no">13</div>
+        <div>
+          <div class="sec-t">简答题答题模板</div>
+          <div class="sec-sub">20 道简答/资料题的画图与作答套路</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <p class="muted">简答题不是"想到什么写什么"，每种题型都有固定的采分点。下面按题型给出模板，照着填即可。</p>
+
+        <h3>13.1 用例图</h3>
+        <p><b>构成要素：</b>参与者（小人）、用例（椭圆）、系统边界（矩形框）、关系连线。</p>
+        <p><b>画图步骤：</b></p>
+        <ol class="tight">
+          <li>画系统边界矩形，标题写系统名。</li>
+          <li>在框外画参与者（谁用这个系统）。</li>
+          <li>在框内画用例（每个功能一个椭圆，用动词短语命名）。</li>
+          <li>参与者与用例之间连<b>关联</b>线。</li>
+          <li>公共行为用 <code>«include»</code> 指向被复用用例；可选行为用 <code>«extend»</code> 从扩展用例指向基用例。</li>
+        </ol>
+        <p><b>用例描述表（针对某个具体用例）：</b>用例标识、主要执行者、目标、范围、前置条件、交互动作序列、后置条件、异常流程。</p>
+        <div class="note">
+          <div class="lbl">实例（车票订购系统）</div>
+          <p>参与者：用户。用例：登录、购票、退票、改签、支付。其中登录/购票/退票/改签都 <code>«include»</code> 支付——因为支付是每次都必须执行的公共行为。<br>购票用例描述：标识 UC-Order；执行者 用户；目标 购买车票；前置条件 用户已登录；交互动作 ①选择车次与票种 ②提交购票信息 ③支付费用。</p>
+        </div>
+
+        <h3>13.2 顺序图（时序图）</h3>
+        <p><b>构成要素：</b>对象（顶部矩形）、生命线（垂直虚线）、激活条（生命线上的窄矩形）、消息（水平箭头）。</p>
+        <p><b>消息类型：</b>同步消息（实心箭头，等待返回）、异步消息（开放箭头，不等待）、返回消息（虚线箭头）。</p>
+        <p><b>画图步骤：</b></p>
+        <ol class="tight">
+          <li>把参与交互的对象横向排开，写在顶部。</li>
+          <li>每个对象向下画生命线。</li>
+          <li>按<b>时间从上到下</b>依次画消息箭头，箭头标注消息名。</li>
+          <li>对象处理消息期间画激活条。</li>
+          <li>需要返回值时画虚线返回箭头。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">实例（课件下载）</div>
+          <p>对象：学生（客户端）、下载页面、服务器、数据库。消息顺序：①学生→页面：提出下载请求 ②页面→服务器：发送课件编号 ③服务器→数据库：验证课件信息 ④数据库→服务器：返回验证结果与课件内容 ⑤服务器→页面：返回课件内容 ⑥页面→学生：下载到客户端并显示下载信息。<b>步骤编号就是消息的时间顺序</b>，照着题目给的 6 步逐一转成箭头即可。</p>
+        </div>
+
+        <h3>13.3 状态图</h3>
+        <p><b>构成要素：</b>初态（实心圆）、状态（圆角矩形）、迁移（带箭头连线）、事件/条件（标注在箭头上）、终态（同心圆）。</p>
+        <p><b>画图步骤：</b></p>
+        <ol class="tight">
+          <li>从描述里把"状态"圈出来——通常是"处于…状态"这类词。</li>
+          <li>从描述里把"触发条件"圈出来——通常是"接到…""发现…""出现…""关闭"这类词。</li>
+          <li>画初态，连到初始状态。</li>
+          <li>每找到一个"触发条件 → 新状态"，就画一条带事件标注的迁移。</li>
+          <li>按需画终态（可无，可多个）。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">实例（打印机）</div>
+          <p>状态：闲置、打印中、缺纸、卡纸、关闭。<br>迁移：初态→闲置；闲置 --接到打印命令--> 打印中；打印中 --缺纸--> 缺纸；缺纸 --装纸--> 闲置；打印中 --卡纸--> 卡纸；卡纸 --故障排除--> 闲置；任意状态 --关闭--> 关闭。<br>注意题目说"装纸后进入闲置状态""故障排除后恢复闲置状态"，不要画成回到打印中——严格按题干文字走。</p>
+        </div>
+
+        <h3>13.4 类图 / 分析类图</h3>
+        <p><b>构成要素：</b>类（三格矩形：类名/属性/方法）、关系连线（含多重性标注 1、0..*、*）。</p>
+        <p><b>画图步骤：</b></p>
+        <ol class="tight">
+          <li>从需求里找名词 → 候选类（人、物、单据、设备）。</li>
+          <li>剔除与问题域无关的、非本质的候选类。</li>
+          <li>给每个类填属性（名词中"…的名称/编号/状态"）和方法（动词中"…、…"）。</li>
+          <li>确定类之间的关系：整体-部分（聚合/组合）、一般-特殊（泛化）、使用（依赖/关联）。</li>
+          <li>标注多重性。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">实例（空巢老人看护）</div>
+          <p>类：老人、家属、医护人员、健康数据、监测设备、告警记录、看护计划。<br>关系：老人 1—* 健康数据（一个老人有多条健康记录）；老人 1—* 监测设备；老人 1—* 告警记录；家属/医护 *—* 老人（关注关系）；告警记录由健康数据触发。</p>
+        </div>
+
+        <h3>13.5 E-R 图</h3>
+        <p><b>构成要素：</b>实体（矩形）、属性（椭圆）、联系（菱形）、连线、基数（1、n、m）。</p>
+        <p><b>画图步骤：</b></p>
+        <ol class="tight">
+          <li>找实体 → 画矩形。</li>
+          <li>给每个实体挂属性 → 画椭圆。</li>
+          <li>找实体间的动词 → 画菱形联系。</li>
+          <li>判断基数：逐句读题目里的"每个…""多个…""只能…"。</li>
+          <li><b>联系的属性挂在菱形上</b>，不要挂到实体上。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">实例（企业集团）</div>
+          <p>实体：工厂（工厂编号、厂名、地址）、产品（产品编号、产品名、规格）、职工（职工号、姓名、技术等级）。<br>联系：工厂 —聘用— 职工，基数 1:n（每名职工只能在一个工厂工作），联系属性：聘期、工资。<br>工厂 —生产— 产品，基数 m:n（产品可在多厂生产），联系属性：数量（且约束 ≥300）。</p>
+        </div>
+
+        <h3>13.6 过程模型选择题</h3>
+        <p>答题结构固定为四段：</p>
+        <ol>
+          <li><b>明确选择</b>：我选择 ×× 模型。</li>
+          <li><b>说明理由（3 条）</b>：从"需求是否明确、能否分块交付、风险高低、团队协作与文档要求"四个维度里挑最相关的三条。</li>
+          <li><b>结合题目场景</b>：把项目特点（如多场景、多团队、需快速上线）对应到模型优点上。</li>
+          <li><b>说明适用性/风险</b>：一句话点出该模型在本项目中的注意点。</li>
+        </ol>
+        <div class="note">
+          <div class="lbl">提醒</div>
+          <p>这类题"选哪个"通常不唯一，评分看的是<b>理由是否自洽、是否结合了场景</b>。只写模型名不写理由，基本不得分。</p>
+        </div>
+
+        <h3>13.7 体系结构题</h3>
+        <p>答题结构：<b>选型 → 画结构图 → 逐层说功能 → 给理由</b>。理由部分优先写这四条：职责单一耦合低、便于多终端接入、安全集中管理、易扩展。</p>
+
+        <h3>13.8 生命周期 / 部署 / 缺陷类记忆题</h3>
+        <ul>
+          <li><b>生命周期六阶段</b>：需求分析、软件设计、编码实现、软件测试、部署运行、使用维护。</li>
+          <li><b>部署四方式</b>：基于操作系统、基于开发框架、基于中间件、基于容器和镜像。</li>
+          <li><b>缺陷四应对</b>：预防、容忍、发现、修复。</li>
+          <li><b>获取需求六方式</b>：访谈会议、调查问卷、现场观摩、分析业务资料、软件原型、群体化方法。</li>
+        </ul>
+
+        <div class="qref">
+          <div class="qref-h">对应题目</div>
+          <div class="qchips">
+            <button class="qchip" data-q="74">74</button>
+            <button class="qchip" data-q="77">77</button>
+            <button class="qchip" data-q="78">78</button>
+            <button class="qchip" data-q="92">92</button>
+            <button class="qchip" data-q="95">95</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 14 ================= -->
+    <section class="sec" id="s14" data-title="易错陷阱速查">
+      <div class="sec-head">
+        <div class="sec-no">14</div>
+        <div>
+          <div class="sec-t">易错陷阱速查表</div>
+          <div class="sec-sub">考前 10 分钟只看这一页</div>
+        </div>
+      </div>
+      <div class="sec-body">
+
+        <h3>14.1 判断题全部陷阱（26 条）</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>题号</th><th>题干要点</th><th>答案</th><th>纠正</th></tr></thead>
+            <tbody>
+              <tr><td data-th="题号">9</td><td data-th="题干要点">模型是对现实的简化，建模为了更好理解系统</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+              <tr><td data-th="题号">10</td><td data-th="题干要点">OOA 首要任务是建立动态模型</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">首要建立<b>对象模型</b></td></tr>
+              <tr><td data-th="题号">11</td><td data-th="题干要点">三模型核心是功能模型</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">核心是<b>对象模型</b></td></tr>
+              <tr><td data-th="题号">12</td><td data-th="题干要点">对象模型描述工具是状态图</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">是<b>类图</b></td></tr>
+              <tr><td data-th="题号">21</td><td data-th="题干要点">需求工具应保证需求正确性（一致/完整/现实/有效）</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+              <tr><td data-th="题号">22</td><td data-th="题干要点">需求分析是开发方的事，用户参与度不大</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">用户必须<b>深度参与</b></td></tr>
+              <tr><td data-th="题号">23</td><td data-th="题干要点">SRS 可作为可行性研究的依据</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">顺序反了，可行性研究在前</td></tr>
+              <tr><td data-th="题号">24</td><td data-th="题干要点">需求分析主要目的是解决具体方案</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">是搞清<b>做什么</b></td></tr>
+              <tr><td data-th="题号">25</td><td data-th="题干要点">SRS 描述每个功能的具体实现</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">SRS 不写实现</td></tr>
+              <tr><td data-th="题号">26</td><td data-th="题干要点">非功能需求是对系统的约束和限制</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+              <tr><td data-th="题号">27</td><td data-th="题干要点">SRS 与设计编码测试维护关系不大</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">关系很大，是后续依据</td></tr>
+              <tr><td data-th="题号">28</td><td data-th="题干要点">用图形是因为信息量大、便于描述大规模系统</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">因为<b>直观、便于交流</b></td></tr>
+              <tr><td data-th="题号">41</td><td data-th="题干要点">UML 是建模语言、标准表示、<b>是一种方法</b></td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">UML 不是方法</td></tr>
+              <tr><td data-th="题号">42</td><td data-th="题干要点">类图是对系统<b>动态</b>结构的描述</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">是<b>静态</b>结构</td></tr>
+              <tr><td data-th="题号">43</td><td data-th="题干要点">类是对象的实例，对象是类的模板</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">说反了：对象是类的实例</td></tr>
+              <tr><td data-th="题号">44</td><td data-th="题干要点">顺序图描述对象交互，重点在消息序列</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+              <tr><td data-th="题号">45</td><td data-th="题干要点">继承是父子类共享数据结构和<b>消息</b>的机制</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">共享的是<b>数据和操作</b></td></tr>
+              <tr><td data-th="题号">46</td><td data-th="题干要点">类封装比对象封装更具体细致</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">对象封装更具体</td></tr>
+              <tr><td data-th="题号">47</td><td data-th="题干要点">用例之间有扩展、使用、组合关系</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">是<b>包含、扩展、泛化</b></td></tr>
+              <tr><td data-th="题号">48</td><td data-th="题干要点">活动图着重描述操作实现中完成的工作及用例/类中的活动</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">活动图重在<b>工作流/控制流</b></td></tr>
+              <tr><td data-th="题号">49</td><td data-th="题干要点">UML 与具体开发过程相关</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">UML 与过程<b>无关</b></td></tr>
+              <tr><td data-th="题号">50</td><td data-th="题干要点">部署图描述硬件物理拓扑及其上运行的软件</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+              <tr><td data-th="题号">55</td><td data-th="题干要点">分层 DFD 用于可行性研究，描述物理结构</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">用于需求分析，描述<b>逻辑</b>结构</td></tr>
+              <tr><td data-th="题号">56</td><td data-th="题干要点">信息建模从数据角度，最常用 E-R 图</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+              <tr><td data-th="题号">57</td><td data-th="题干要点">用图形是因为信息量大、便于描述大规模系统</td><td class="tag-n" data-th="答案">错</td><td data-th="纠正">同第 28 题</td></tr>
+              <tr><td data-th="题号">58</td><td data-th="题干要点">一张状态图只能有一个初态，终态可无也可多个</td><td class="tag-y" data-th="答案">对</td><td data-th="纠正">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>14.2 高频"倒装/说反"陷阱</h3>
+        <div class="trap">
+          <div class="lbl">最容易错的一组</div>
+          <ul>
+            <li><b>类 vs 对象</b>：对象是类的实例，类是对象的模板。（题里常写反）</li>
+            <li><b>对象封装 vs 类封装</b>：对象封装更具体细致。（题里常写反）</li>
+            <li><b>静态 vs 动态</b>：类图是静态，状态图/顺序图/活动图是动态。</li>
+            <li><b>测试 vs 调试</b>：测试发现错误，调试改正错误。</li>
+            <li><b>可行性研究 vs 需求分析</b>：可行性研究在前。</li>
+            <li><b>概要设计 vs 详细设计</b>：PAD 属详细设计，确认测试对概要设计。</li>
+          </ul>
+        </div>
+
+        <h3>14.3 数字与清单速记</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>要记的"数"</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td data-th="要记的"数"">软件组成 <b>3</b> 部分</td><td data-th="内容">程序、数据、文档</td></tr>
+              <tr><td data-th="要记的"数"">软件工程 <b>3</b> 要素</td><td data-th="内容">方法、工具、过程</td></tr>
+              <tr><td data-th="要记的"数"">生命周期 <b>6</b> 阶段</td><td data-th="内容">需求分析、设计、编码、测试、部署运行、使用维护</td></tr>
+              <tr><td data-th="要记的"数"">OOA <b>3</b> 模型</td><td data-th="内容">对象（核心）、动态、功能</td></tr>
+              <tr><td data-th="要记的"数"">对象 <b>3</b> 要素</td><td data-th="内容">标识、属性、方法</td></tr>
+              <tr><td data-th="要记的"数"">OO <b>4</b> 特征</td><td data-th="内容">封装、继承、多态、对象唯一性</td></tr>
+              <tr><td data-th="要记的"数"">类间 <b>6</b> 关系</td><td data-th="内容">依赖、关联、聚合、组合、泛化、实现</td></tr>
+              <tr><td data-th="要记的"数"">DFD <b>4</b> 要素</td><td data-th="内容">加工、数据流、数据存储、外部实体</td></tr>
+              <tr><td data-th="要记的"数"">E-R <b>3</b> 要素</td><td data-th="内容">实体、属性、联系</td></tr>
+              <tr><td data-th="要记的"数"">需求分析 <b>4</b> 方面</td><td data-th="内容">问题识别、分析与综合、编写文档、评审</td></tr>
+              <tr><td data-th="要记的"数"">维护 <b>4</b> 类</td><td data-th="内容">完善性、纠错性、适应性、预防性</td></tr>
+              <tr><td data-th="要记的"数"">部署 <b>4</b> 方式</td><td data-th="内容">操作系统、开发框架、中间件、容器镜像</td></tr>
+              <tr><td data-th="要记的"数"">缺陷 <b>4</b> 应对</td><td data-th="内容">预防、容忍、发现、修复</td></tr>
+              <tr><td data-th="要记的"数"">获取需求 <b>6</b> 方式</td><td data-th="内容">访谈会议、问卷、现场观摩、业务资料、原型、群体化</td></tr>
+              <tr><td data-th="要记的"数"">测试 <b>4</b> 层次</td><td data-th="内容">单元、集成、确认、系统</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>14.4 名词对照（怕混淆的）</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>名词</th><th>一句话定位</th></tr></thead>
+            <tbody>
+              <tr><td data-th="名词">DFD</td><td data-th="一句话定位">数据流图，结构化分析的骨架，看数据怎么流</td></tr>
+              <tr><td data-th="名词">数据词典</td><td data-th="一句话定位">DFD 的注释，定义每个数据流/数据项</td></tr>
+              <tr><td data-th="名词">加工说明</td><td data-th="一句话定位">DFD 的细节，说明每个加工怎么算</td></tr>
+              <tr><td data-th="名词">E-R 图</td><td data-th="一句话定位">实体-联系图，从数据角度建模</td></tr>
+              <tr><td data-th="名词">PAD 图</td><td data-th="一句话定位">问题分析图，<b>详细设计</b>工具，不是需求分析工具</td></tr>
+              <tr><td data-th="名词">事件追踪图</td><td data-th="一句话定位">动态模型的一部分，描述事件因果</td></tr>
+              <tr><td data-th="名词">状态图</td><td data-th="一句话定位">动态模型的一部分，单个对象的状态迁移</td></tr>
+              <tr><td data-th="名词">顺序图</td><td data-th="一句话定位">UML 行为图，强调消息时间顺序</td></tr>
+              <tr><td data-th="名词">活动图</td><td data-th="一句话定位">UML 行为图，强调工作流/控制流</td></tr>
+              <tr><td data-th="名词">部署图</td><td data-th="一句话定位">UML 结构图，硬件拓扑 + 其上软件</td></tr>
+              <tr><td data-th="名词">边界类</td><td data-th="一句话定位">系统与外部交互的类（界面、接口）</td></tr>
+              <tr><td data-th="名词">控制类</td><td data-th="一句话定位">协调控制的类（业务流程、调度）</td></tr>
+              <tr><td data-th="名词">实体类</td><td data-th="一句话定位">承载业务数据的类（人、物、单据）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="key">
+          <div class="lbl">最后一句</div>
+          <p>这门课的选择和判断，八成错在"把两个正确的词换了位置"。看到"类/对象""静态/动态""发现/改正""可行/需求"这类成对出现的词，先停一秒核对方向，再下笔。</p>
+        </div>
+
+        <div class="qref">
+          <div class="qref-h">全量回顾</div>
+          <div class="qchips" id="all-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="noresult" id="noresult">没有匹配的知识点，换个关键词试试。</div>
+  </main>
+</div>
+
+<script>
+/* ---------------- 主题（与题库共用同一个存储键） ---------------- */
+const LS_KEY = 'se_quiz_state_v1';
+function readStore(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function writeTheme(t){
+  try{
+    const s = readStore();
+    s.theme = t; s.ver = 2; s.at = Date.now();
+    localStorage.setItem(LS_KEY, JSON.stringify(s));
+  }catch(e){}
+}
+function setTheme(t, persist){
+  document.documentElement.classList.toggle('dark', t === 'dark');
+  document.getElementById('icon-sun').style.display = t === 'dark' ? 'none' : '';
+  document.getElementById('icon-moon').style.display = t === 'dark' ? '' : 'none';
+  if(persist !== false) writeTheme(t);
+}
+(function initTheme(){
+  const qp = new URLSearchParams(location.search).get('theme');
+  const s = readStore();
+  const t = (qp === 'light' || qp === 'dark') ? qp
+    : (s.theme === 'dark' || s.theme === 'light') ? s.theme
+    : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  setTheme(t, false);
+})();
+document.getElementById('btn-theme').addEventListener('click', ()=>{
+  const dark = document.documentElement.classList.contains('dark');
+  setTheme(dark ? 'light' : 'dark');
+});
+
+/* ---------------- 目录 ---------------- */
+const sections = Array.from(document.querySelectorAll('.sec'));
+const tocEl = document.getElementById('toc');
+
+tocEl.innerHTML = sections.map((s, i) => {
+  const no = s.querySelector('.sec-no').textContent;
+  const t = s.dataset.title;
+  return `<button class="toc-item" data-target="${s.id}"><span class="n">${no}</span><span class="nm">${t}</span></button>`;
+}).join('');
+
+tocEl.addEventListener('click', e => {
+  const btn = e.target.closest('.toc-item');
+  if(!btn) return;
+  const el = document.getElementById(btn.dataset.target);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ---------------- 滚动高亮 + 阅读进度 ---------------- */
+const readbar = document.getElementById('readbar');
+let ticking = false;
+
+function onScroll(){
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    readbar.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + '%';
+
+    // 找到当前视口顶部所在的 section
+    let cur = null;
+    for(const s of sections){
+      if(s.getBoundingClientRect().top <= 90) cur = s;
+      else break;
+    }
+    if(!cur) cur = sections[0];
+    tocEl.querySelectorAll('.toc-item').forEach(b => {
+      b.classList.toggle('on', b.dataset.target === cur.id);
+    });
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ---------------- 搜索 ---------------- */
+const kw = document.getElementById('kw');
+const noresult = document.getElementById('noresult');
+
+function clearMarks(root){
+  root.querySelectorAll('mark').forEach(m => {
+    const p = m.parentNode;
+    p.replaceChild(document.createTextNode(m.textContent), m);
+    p.normalize();
+  });
+}
+function markText(root, q){
+  if(!q) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = n.parentNode;
+      if(!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'MARK') return NodeFilter.FILTER_REJECT;
+      if(p.closest('svg')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const hits = [];
+  let n;
+  while((n = walker.nextNode())){
+    if(n.nodeValue.toLowerCase().includes(q)) hits.push(n);
+  }
+  hits.forEach(node => {
+    const frag = document.createDocumentFragment();
+    const text = node.nodeValue;
+    const lower = text.toLowerCase();
+    let i = 0, idx;
+    while((idx = lower.indexOf(q, i)) !== -1){
+      if(idx > i) frag.appendChild(document.createTextNode(text.slice(i, idx)));
+      const m = document.createElement('mark');
+      m.textContent = text.slice(idx, idx + q.length);
+      frag.appendChild(m);
+      i = idx + q.length;
+    }
+    if(i < text.length) frag.appendChild(document.createTextNode(text.slice(i)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+function applySearch(){
+  const q = kw.value.trim().toLowerCase();
+  let shown = 0;
+
+  sections.forEach(sec => {
+    clearMarks(sec);
+    if(!q){
+      sec.style.display = '';
+      shown++;
+      return;
+    }
+    const hit = sec.textContent.toLowerCase().includes(q);
+    sec.style.display = hit ? '' : 'none';
+    if(hit){ shown++; markText(sec, q); }
+  });
+
+  noresult.classList.toggle('on', shown === 0);
+
+  // 目录同步过滤
+  tocEl.querySelectorAll('.toc-item').forEach(b => {
+    const sec = document.getElementById(b.dataset.target);
+    b.style.display = (sec && sec.style.display !== 'none') ? '' : 'none';
+  });
+}
+kw.addEventListener('input', applySearch);
+
+/* ---------------- 题目联动：读取答题进度并上色 ---------------- */
+const LETTER = ['A','B','C','D','E','F','G','H'];
+
+function paintChips(){
+  const s = readStore();
+  const answers = s.answers || {};
+  const wrong = s.wrong || {};
+
+  document.querySelectorAll('.qchip').forEach(chip => {
+    const id = chip.dataset.q;
+    const a = answers[id];
+    chip.classList.remove('right','wrong','pending');
+    chip.title = '';
+    if(a && a.pick !== undefined && a.pick !== ''){
+      if(a.correct){ chip.classList.add('right'); chip.title = '已答对'; }
+      else { chip.classList.add('wrong'); chip.title = '已答错（你的答案 ' + a.pick + '）'; }
+    } else if(a && a.mastered){
+      chip.classList.add('right'); chip.title = '已标记掌握';
+    } else if(wrong[id]){
+      chip.classList.add('wrong'); chip.title = '在错题本中';
+    } else {
+      chip.classList.add('pending');
+      chip.title = '未作答';
+    }
+  });
+}
+
+/* 点击题号跳到题库对应题目 */
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.qchip');
+  if(!chip) return;
+  const id = chip.dataset.q;
+  location.href = 'index.html?q=' + encodeURIComponent(id);
+});
+
+/* 全量回顾：生成 1..95 */
+(function buildAllChips(){
+  const box = document.getElementById('all-chips');
+  if(!box) return;
+  let html = '';
+  for(let i = 1; i <= 95; i++) html += `<button class="qchip" data-q="${i}">${i}</button>`;
+  box.innerHTML = html;
+})();
+
+paintChips();
+
+/* 从题库返回时刷新标记（用户可能刚答了题） */
+window.addEventListener('pageshow', () => paintChips());
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden) paintChips();
+});
+window.addEventListener('storage', e => {
+  if(e.key === LS_KEY) paintChips();
+});
+</script>
+</body>
+</html>
