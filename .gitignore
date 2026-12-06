@@ -5,3 +5,7 @@ Thumbs.db
 *.swo
 .idea/
 .vscode/
+
+# 临时解包/提取目录（如 docx 转出的文本缓存，可随时重新生成）
+.tmp_*/
+tmp/
