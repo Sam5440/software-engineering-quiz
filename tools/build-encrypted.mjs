@@ -4,9 +4,10 @@
  * 「加密版」（带密码锁屏页，和原网站一模一样的形式）
  * ------------------------------------------------------------
  * 用法：
- *   node tools/build-encrypted.mjs [新密码]
+ *   node tools/build-encrypted.mjs <密码>
+ *   PASSWORD=<密码> node tools/build-encrypted.mjs
  *
- * 不传密码就自己传入密码（脚本不内置默认值）
+ * 密码必须自己传入，脚本里不保存任何密码，避免明文进入版本库。
  *
  * 输出到 dist/index.html 和 dist/knowledge.html：
  *   - 两个页面共用一个 salt 和同一个内容密钥，
@@ -19,10 +20,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/* 默认密码已从版本库移除，请用命令行参数或环境变量 PASSWORD 传入 */
-const DEFAULT_PASSWORD = process.env.PASSWORD || '';
 const ITER = 600000;
-const PASSWORD = process.argv[2] || process.env.PASSWORD || DEFAULT_PASSWORD;
+const PASSWORD = process.argv[2] || process.env.PASSWORD;
+
+if (!PASSWORD) {
+  console.error('缺少密码：请作为第一个参数传入，或设置环境变量 PASSWORD');
+  console.error('例：node tools/build-encrypted.mjs "你的密码"');
+  process.exit(1);
+}
 
 const normPwd = s => String(s || '').replace(/[\s\-_]/g, '').toUpperCase();
 const b64 = buf => Buffer.from(buf).toString('base64');
@@ -93,5 +98,5 @@ for (const t of TARGETS) {
   console.log('已生成', t.out, '(' + (fs.statSync(t.out).size / 1024 / 1024).toFixed(2) + ' MB) ←', t.src);
 }
 
-console.log('\n完成 √  密码：' + PASSWORD);
+console.log('\n完成 √  已按指定密码加密');
 console.log('上传 dist/ 里的文件即可（保持两页同级目录，链接才通）。');

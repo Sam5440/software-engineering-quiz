@@ -1,7 +1,8 @@
 # 软件工程题库（本地可编辑版）
 
 原站 <https://software-engineering-quiz-vbiw.zai.site/> 已完整解密并下载到本地，
-原始加密页解密密码：已从仓库移除（仅用于 `_source/` 里的原站备份）
+原站解密密码已从仓库中移除（只保留 `_source/` 里的加密备份作打包模板，
+如需解密请自行回忆/向原站索取密码）。
 
 本地这份是**不加密的源码版**：打开就是题库，方便直接改题、加题、改样式；
 需要重新发到网上时，一条命令就能再打包成和原站一样的加密版（见下文）。
@@ -136,8 +137,8 @@ node tools/check-data.mjs
 ## 重新打包成加密版（发到网上用）
 
 ```bash
-node tools/build-encrypted.mjs                  # 指定自己的密码
-node tools/build-encrypted.mjs "新的密码"        # 临时换成新密码
+node tools/build-encrypted.mjs "你的密码"          # 指定密码打包
+PASSWORD="你的密码" node tools/build-encrypted.mjs # 或用环境变量
 ```
 
 会把当前的 `index.html` + `knowledge.html` 加密，输出到 `dist/`：
