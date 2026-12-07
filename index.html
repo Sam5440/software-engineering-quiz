@@ -306,6 +306,76 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
 .dark .toast{box-shadow:0 2px 8px rgba(0,0,0,.4),0 20px 48px -14px rgba(0,0,0,.7)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 @media (max-width:680px){.toast{top:56px;font-size:12px;padding:8px 13px}}
+
+/* ---------- 数据备份弹窗 ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none}
+.modal.on{display:block}
+.modal-mask{position:absolute;inset:0;background:hsl(224 40% 6%/.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal-card{
+  position:relative;margin:min(9vh,72px) auto 0;width:min(580px,calc(100vw - 28px));
+  max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;
+  background:hsl(var(--card));border:1px solid hsl(var(--border));
+  border-radius:calc(var(--radius) + 4px);
+  box-shadow:0 24px 70px -20px rgba(15,23,42,.45);
+  animation:modalIn .18s ease-out;
+}
+.modal-card:focus{outline:none}
+.modal-card:focus-visible{outline:none}
+@keyframes modalIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 13px;border-bottom:1px solid hsl(var(--border))}
+.modal-title{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.modal-sub{font-size:12px;color:hsl(var(--muted-fg));margin-top:3px;line-height:1.6}
+.modal-head .btn-icon{margin-left:auto;flex:0 0 auto;font-size:18px;line-height:1}
+.modal-body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:18px}
+.dm-sec{display:flex;flex-direction:column;gap:9px}
+.dm-h{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-fg))}
+.dm-stats{font-size:12px;color:hsl(var(--muted-fg));display:flex;gap:6px 14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.dm-stats b{color:hsl(var(--fg));font-weight:600}
+.dm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dm-grid-2{grid-template-columns:1fr 1fr}
+.dm-opt{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;
+  padding:10px 11px;border-radius:calc(var(--radius) - 2px);
+  border:1px solid hsl(var(--border));background:hsl(var(--card));transition:.15s;
+}
+.dm-opt:hover{background:hsl(var(--muted));border-color:hsl(var(--border-strong))}
+.dm-opt:active{transform:translateY(1px)}
+.dm-opt b{font-size:12.5px;font-weight:600}
+.dm-opt span{font-size:11px;color:hsl(var(--muted-fg));line-height:1.5}
+.dm-opt[disabled]{opacity:.45;pointer-events:none}
+.dm-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dm-mode{
+  display:flex;gap:8px;align-items:flex-start;padding:10px 11px;cursor:pointer;
+  border:1px solid hsl(var(--border));border-radius:calc(var(--radius) - 2px);transition:.15s;
+}
+.dm-mode:hover{background:hsl(var(--muted))}
+.dm-mode:has(input:checked){border-color:hsl(var(--ring)/.45);background:hsl(var(--muted));box-shadow:0 0 0 3px hsl(var(--ring)/.08)}
+.dm-mode input{margin-top:3px;accent-color:hsl(var(--primary));flex:0 0 auto}
+.dm-mode b{display:block;font-size:12.5px;font-weight:600}
+.dm-mode i{display:block;font-size:11px;color:hsl(var(--muted-fg));line-height:1.5;margin-top:2px;font-style:normal}
+.dm-drop{
+  border:1.5px dashed hsl(var(--border-strong));border-radius:calc(var(--radius) - 2px);
+  padding:16px 14px;text-align:center;transition:.15s;cursor:pointer;background:hsl(var(--muted)/.35);
+}
+.dm-drop:hover,.dm-drop.over{border-color:hsl(var(--ring)/.5);background:hsl(var(--muted))}
+.dm-drop b{display:block;font-size:12.5px;margin-bottom:2px}
+.dm-drop span{font-size:11px;color:hsl(var(--muted-fg))}
+.dm-result{display:none;font-size:12.5px;line-height:1.7;padding:9px 11px;border-radius:calc(var(--radius) - 2px);border:1px solid hsl(var(--border));background:hsl(var(--muted)/.5);color:hsl(var(--muted-fg))}
+.dm-result.on{display:block}
+.dm-result.err{border-color:hsl(var(--red-border));background:hsl(var(--red-bg));color:hsl(var(--red))}
+.dm-result.ok{border-color:hsl(var(--green-border));background:hsl(var(--green-bg));color:hsl(var(--green))}
+.dm-result b{font-weight:650}
+.drag-hint{
+  position:fixed;inset:0;z-index:110;display:none;place-items:center;
+  background:hsl(224 40% 6%/.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  font-size:14px;color:#fff;font-weight:500;pointer-events:none;text-align:center;padding:24px;
+}
+body.dragging .drag-hint{display:grid}
+@media (max-width:560px){
+  .dm-grid,.dm-modes{grid-template-columns:1fr}
+  .dm-grid-2{grid-template-columns:1fr}
+  .modal-card{margin-top:0;max-height:100vh;border-radius:0;width:100vw}
+}
 .chart{display:flex;flex-direction:column;gap:9px}
 .chart-row{display:flex;align-items:center;gap:8px;font-size:12px;color:hsl(var(--muted-fg))}
 .chart-row .nm{width:86px;flex:0 0 86px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -375,14 +445,13 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
           知识点汇总
         </a>
         <button class="btn btn-outline" id="btn-review-wrong">只看错题</button>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-outline btn-sm" id="btn-export" style="flex:1">导出进度</button>
-          <button class="btn btn-outline btn-sm" id="btn-import" style="flex:1">导入进度</button>
-        </div>
+        <button class="btn btn-outline" id="btn-backup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          备份 / 导入
+        </button>
         <button class="btn btn-outline" id="btn-reset">清空作答记录</button>
         <div class="save-state" id="save-state">进度将自动保存在本机</div>
       </div>
-      <input type="file" id="import-file" accept="application/json,.json" style="display:none">
     </div>
   </aside>
 
@@ -415,6 +484,74 @@ hr.sep{border:none;border-top:1px solid hsl(var(--border))}
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<!-- 数据备份 / 导入 -->
+<div class="modal" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+  <div class="modal-mask" data-close></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="backup-title">数据备份 / 导入</div>
+        <div class="modal-sub">进度只存在这台设备的浏览器里，换设备或清缓存前先导出一份。</div>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-close aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="dm-sec">
+        <div class="dm-h">当前数据</div>
+        <div class="dm-stats" id="dm-stats"></div>
+      </div>
+
+      <div class="dm-sec">
+        <div class="dm-h">导出</div>
+        <div class="dm-grid">
+          <button class="dm-opt" id="dm-export-all">
+            <b>全部进度</b><span>作答 + 错题 + 设置，可原样恢复</span>
+          </button>
+          <button class="dm-opt" id="dm-export-wrong">
+            <b>仅错题本</b><span>带题干、选项、答案、解析</span>
+          </button>
+          <button class="dm-opt" id="dm-export-md">
+            <b>错题 Markdown</b><span>便于打印或贴进笔记</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dm-sec">
+        <div class="dm-h">导入</div>
+        <div class="dm-modes">
+          <label class="dm-mode">
+            <input type="radio" name="import-mode" value="merge" checked>
+            <span><b>合并</b><i>保留现有进度，同一题以较新的改动为准</i></span>
+          </label>
+          <label class="dm-mode">
+            <input type="radio" name="import-mode" value="replace">
+            <span><b>覆盖</b><i>用文件里的内容替换对应部分</i></span>
+          </label>
+        </div>
+        <div class="dm-drop" id="dm-drop">
+          <b>点击选择文件，或把 JSON 拖到这里</b>
+          <span>支持本页导出的备份文件</span>
+        </div>
+        <input type="file" id="import-file" accept="application/json,.json" style="display:none">
+        <div class="dm-result" id="dm-result"></div>
+      </div>
+
+      <div class="dm-sec">
+        <div class="dm-h">清理</div>
+        <div class="dm-grid dm-grid-2">
+          <button class="dm-opt" id="dm-clear-wrong">
+            <b>清空错题本</b><span>只删错题，保留全部作答记录</span>
+          </button>
+          <button class="dm-opt" id="dm-clear-answers">
+            <b>清空作答记录</b><span>作答与错题一起清空，不可撤销</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="drag-hint" id="drag-hint">松开鼠标，导入这份备份</div>
 
 <script src="data/questions.js"></script>
 <script>
@@ -809,9 +946,14 @@ function renderCard(q, idx){
   const w = wrongEntry(q.id);
   let wrongBadge = '';
   if(w){
-    wrongBadge = w.fixed
-      ? '<span class="badge green" title="曾答错，现已订正">已订正</span>'
-      : `<span class="badge red" title="错题本 · 累计答错 ${w.count} 次">错 ${w.count} 次</span>`;
+    if(w.fixed){
+      wrongBadge = '<span class="badge green" title="曾答错，现已订正">已订正</span>';
+    } else if(q.type === 'essay'){
+      // 简答题是手动收录的，没有「答错次数」的概念
+      wrongBadge = '<span class="badge red" title="已手动加入错题本">错题本</span>';
+    } else {
+      wrongBadge = `<span class="badge red" title="错题本 · 累计答错 ${w.count} 次">错 ${w.count} 次</span>`;
+    }
   }
 
   const media = (q.imgs && q.imgs.length)
@@ -821,7 +963,7 @@ function renderCard(q, idx){
     ? renderEssay(q, a, reveal)
     : `<div class="opts">${renderOptions(q)}</div>${renderFeedback(q, a, reveal)}`;
 
-  const wrongBtn = w
+  const wrongBtn = (w && q.type !== 'essay')
     ? `<button class="btn btn-ghost btn-sm qwrong-btn" data-act="wrong-remove" data-qid="${q.id}" title="从错题本移出">移出错题本</button>`
     : '';
 
@@ -852,11 +994,13 @@ function renderFeedback(q, a, reveal){
 function renderEssay(q, a, reveal){
   const val = a.text || '';
   const paras = (q.text && q.text.length) ? q.text : [];
+  const inBook = !!wrongEntry(q.id);
   return `<div class="essay-area">
     <textarea class="ta" data-qid="${q.id}" placeholder="在这里写下你的答案…">${esc(val)}</textarea>
     <div class="qfoot">
       <button class="btn btn-outline btn-sm" data-act="reveal" data-qid="${q.id}">${reveal?'收起参考答案':'显示参考答案'}</button>
       <button class="btn btn-sm ${mastered(q.id)?'btn-primary':'btn-outline'}" data-act="master" data-qid="${q.id}">${mastered(q.id)?'已掌握 ✓':'标记为已掌握'}</button>
+      <button class="btn btn-sm btn-outline" data-act="wrong-toggle" data-qid="${q.id}">${inBook?'移出错题本':'加入错题本'}</button>
     </div>
     ${reveal && paras.length ? `<div class="fb" style="border-top:none;padding-top:0">${renderSolution(q,a)}</div>` : ''}
   </div>`;
@@ -945,6 +1089,11 @@ document.addEventListener('click', e=>{
     const a = Object.assign({}, stateOf(id));
     if(act.dataset.act==='reveal'){ a.revealed = !a.revealed; store.answers[id]=a; save(); rerenderCard(id); }
     if(act.dataset.act==='master'){ a.mastered = !a.mastered; store.answers[id]=a; save(); rerenderCard(id); refreshStats(); }
+    if(act.dataset.act==='wrong-toggle'){
+      if(wrongEntry(id)){ wrongBookRemove(id); toast('已从错题本移出'); }
+      else { wrongBookAdd(id); toast('已加入错题本'); }
+      save(); rerenderCard(id); refreshStats();
+    }
     if(act.dataset.act==='wrong-remove'){
       const y = window.scrollY;
       wrongBookRemove(id); save();
@@ -1066,7 +1215,9 @@ $('btn-jump-next').addEventListener('click', ()=>{
   else toast('当前筛选下已没有未作答的题目');
 });
 document.addEventListener('keydown', e=>{
-  if(e.target.matches('textarea,input')) return;
+  if(e.target.matches('textarea,input,select')) return;
+  /* 弹窗打开时，字母/数字键不应再判分背后的题目 */
+  if(document.getElementById('backup-modal').classList.contains('on')) return;
   const cards = filtered().map(id=>$('q-'+id)).filter(Boolean);
   if(!cards.length) return;
   const vis = cards.find(el=>el.getBoundingClientRect().top > 80) || cards[cards.length-1];
@@ -1136,49 +1287,428 @@ window.addEventListener('storage', e=>{
   paintSaveState();
 });
 
-/* ---------------- 导出 / 导入备份 ---------------- */
-$('btn-export').addEventListener('click', ()=>{
-  const payload = {
-    app: 'se-quiz', ver: LS_VER, exportedAt: new Date().toISOString(),
-    answers: store.answers, wrong: store.wrong, ui: store.ui, mode: store.mode, theme: store.theme
-  };
+/* ================= 数据备份：导出 / 导入 ================= */
+/* 三种导出：
+ *   1) 全部进度   —— 完整快照，可原样恢复（含作答、错题本、筛选与主题）
+ *   2) 仅错题本   —— 自包含错题数据（含题干/选项/答案/解析），可单独归档
+ *   3) 错题 Markdown —— 方便打印或贴进笔记
+ * 两种导入：
+ *   合并 —— 逐题取并集，同一题以导入文件为准
+ *   覆盖 —— 完整替换当前进度
+ */
+const APP_TAG = 'se-quiz';
+const APP_VER = 3;   // 备份格式版本，2 及以前也能导入
+
+const d2 = n => String(n).padStart(2, '0');
+function stampNow(){
   const d = new Date();
-  const stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  return d.getFullYear() + d2(d.getMonth()+1) + d2(d.getDate()) + '-' + d2(d.getHours()) + d2(d.getMinutes());
+}
+function downloadText(name, text, mime){
+  const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = '软件工程题库-进度-' + stamp + '.json';
+  a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
-  toast('进度已导出为 JSON 文件');
+}
+
+/* 备份里的「作答」只保留有意义的字段，避免把 ui 之类混进来 */
+function snapshotAnswers(){
+  const out = {};
+  Object.keys(store.answers).forEach(k=>{
+    const a = store.answers[k]; if(!a || typeof a !== 'object') return;
+    const o = {};
+    ['pick','correct','revealed','mastered','text','at'].forEach(f=>{
+      if(a[f] !== undefined) o[f] = a[f];
+    });
+    if(Object.keys(o).length) out[k] = o;
+  });
+  return out;
+}
+function snapshotWrong(){
+  const out = {};
+  Object.keys(store.wrong).forEach(k=>{
+    const w = store.wrong[k]; if(!w || typeof w !== 'object') return;
+    const o = { count: Math.max(1, Number(w.count) || 1), fixed: !!w.fixed };
+    ['firstAt','at','fixedAt'].forEach(f=>{ if(w[f]) o[f] = Number(w[f]) || 0; });
+    out[k] = o;
+  });
+  return out;
+}
+
+/* 错题导出时把题目本身也带上：即使以后题库改号，这份文件仍看得懂 */
+function wrongWithQuestions(){
+  const items = [];
+  DATA.questions.forEach(q=>{
+    const w = store.wrong[q.id]; if(!w) return;
+    const a = stateOf(q.id);
+    items.push({
+      id: q.id, sec: q.sec, type: q.type, q: q.q,
+      opts: q.opts || [], ans: q.ans,
+      text: q.text || [],
+      myPick: a.pick !== undefined ? a.pick : null,
+      myText: a.text || '',
+      count: w.count, fixed: !!w.fixed,
+      firstAt: w.firstAt || 0, fixedAt: w.fixedAt || 0
+    });
+  });
+  return items;
+}
+
+function buildFullBackup(){
+  return {
+    app: APP_TAG, ver: APP_VER, exportedAt: new Date().toISOString(),
+    counts: { questions: DATA.questions.length },
+    answers: snapshotAnswers(),
+    wrong: snapshotWrong(),
+    ui: { chapter: ui.chapter, type: ui.type, onlyUnanswered: ui.onlyUnanswered,
+          onlyWrong: ui.onlyWrong, wrongIncludeFixed: ui.wrongIncludeFixed,
+          random: ui.random, order: ui.random ? ui.order.slice() : null },
+    mode: store.mode, theme: store.theme
+  };
+}
+function buildWrongBackup(){
+  return {
+    app: APP_TAG + '-wrong', ver: APP_VER, exportedAt: new Date().toISOString(),
+    wrong: snapshotWrong(),
+    items: wrongWithQuestions()
+  };
+}
+
+function wrongMarkdown(){
+  const all = wrongWithQuestions();
+  const items = all.filter(it=>!it.fixed);
+  const fixedItems = all.filter(it=>it.fixed);
+  const L = [];
+  L.push('# 软件工程题库 · 错题本');
+  L.push('');
+  L.push('> 导出于 ' + new Date().toLocaleString('zh-CN') +
+         '　待订正 ' + items.length + ' 题' + (fixedItems.length ? '，已订正 ' + fixedItems.length + ' 题' : ''));
+  L.push('');
+
+  const render = (list, title) => {
+    if(!list.length) return;
+    L.push('## ' + title);
+    L.push('');
+    list.forEach((it, i)=>{
+      const isJudge = it.type === 'judge';
+      L.push('### ' + (i+1) + '. ' + (TYPE_NAME[it.type] || '题目') + ' · ' + it.sec);
+      L.push('');
+      L.push('**' + it.q + '**');
+      L.push('');
+      if(it.opts && it.opts.length){
+        it.opts.forEach((o, k)=>{
+          const key = isJudge ? o : LETTER[k];
+          L.push('- ' + key + '. ' + o);
+        });
+        L.push('');
+      }
+      if(it.myText) L.push('- 我的作答：' + it.myText.replace(/\n/g, ' '));
+      if(it.myPick){
+        const ok = String(it.myPick).trim() === String(it.ans).trim();
+        L.push('- 我的答案：`' + it.myPick + '`' + (ok ? ' ✅' : ' ❌'));
+      }
+      if(it.ans) L.push('- 正确答案：`' + it.ans + '`');
+      if(it.count > 1) L.push('- 累计答错：' + it.count + ' 次');
+      if(it.text && it.text.length){
+        L.push('');
+        L.push('> ' + it.text.join(' '));
+      }
+      L.push('');
+    });
+  };
+  render(items, '待订正');
+  render(fixedItems, '已订正');
+
+  if(!all.length){
+    L.push('_错题本是空的，继续刷题吧。_');
+    L.push('');
+  }
+  return L.join('\n');
+}
+
+/* ---------- 弹窗控制 ---------- */
+function refreshBackupStats(){
+  const el = $('dm-stats');
+  if(!el) return;
+  const s = stats();
+  const total = Object.keys(store.wrong).length;   // 含已订正
+  const open = wrongOpenCount();
+  el.innerHTML =
+    '<span>已作答 <b>' + s.done + '</b> / ' + s.total + '</span>' +
+    '<span>错题 <b>' + total + '</b> 道（待订正 <b>' + open + '</b>）</span>' +
+    '<span>客观题正确率 <b>' + (s.acc === null ? '—' : s.acc + '%') + '</b></span>';
+  const hasWrong = total > 0;
+  $('dm-export-wrong').disabled = !hasWrong;
+  $('dm-export-md').disabled = !hasWrong;
+}
+function openBackup(){
+  refreshBackupStats();
+  $('dm-result').className = 'dm-result';
+  $('dm-result').textContent = '';
+  $('backup-modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  const card = $('backup-modal').querySelector('.modal-card');
+  card.setAttribute('tabindex', '-1');
+  setTimeout(()=>card.focus(), 30);
+}
+function closeBackup(){
+  $('backup-modal').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function dmSay(msg, kind){
+  const el = $('dm-result');
+  el.textContent = msg;
+  el.className = 'dm-result on' + (kind ? ' ' + kind : '');
+}
+
+$('btn-backup').addEventListener('click', openBackup);
+$('backup-modal').addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeBackup(); });
+
+$('dm-export-all').addEventListener('click', ()=>{
+  downloadText('软件工程题库-全部进度-' + stampNow() + '.json',
+    JSON.stringify(buildFullBackup(), null, 2), 'application/json;charset=utf-8');
+  dmSay('已导出全部进度。这份文件可以用「导入」原样恢复。', 'ok');
 });
 
-$('btn-import').addEventListener('click', ()=> $('import-file').click());
-$('import-file').addEventListener('change', e=>{
-  const file = e.target.files && e.target.files[0];
+$('dm-export-wrong').addEventListener('click', ()=>{
+  downloadText('软件工程题库-错题本-' + stampNow() + '.json',
+    JSON.stringify(buildWrongBackup(), null, 2), 'application/json;charset=utf-8');
+  dmSay('已导出错题本（含题干、选项、答案与解析）。', 'ok');
+});
+
+$('dm-export-md').addEventListener('click', ()=>{
+  downloadText('软件工程题库-错题本-' + stampNow() + '.md',
+    wrongMarkdown(), 'text/markdown;charset=utf-8');
+  dmSay('已导出 Markdown，可直接打印或粘贴到笔记里。', 'ok');
+});
+
+/* ---------- 清理 ---------- */
+$('dm-clear-wrong').addEventListener('click', ()=>{
+  const n = Object.keys(store.wrong).length;
+  if(!n){ dmSay('错题本已经是空的。'); return; }
+  if(!confirm('确定清空错题本？' + n + ' 道错题的记录会被删除，作答记录保留。此操作不可撤销。')) return;
+  store.wrong = {}; save();
+  persistUiKeep(); syncFilterChips(); renderList();
+  refreshBackupStats();
+  dmSay('已清空错题本（' + n + ' 道），作答记录保留。', 'ok');
+});
+$('dm-clear-answers').addEventListener('click', ()=>{
+  const a = Object.keys(store.answers).length, w = Object.keys(store.wrong).length;
+  if(!a && !w){ dmSay('当前没有任何作答记录。'); return; }
+  if(!confirm('确定清空全部作答记录与错题本？\n\n作答 ' + a + ' 条、错题 ' + w + ' 道，此操作不可撤销。\n建议先导出备份。')) return;
+  store.answers = {}; store.wrong = {}; save();
+  persistUiKeep(); syncFilterChips(); renderList();
+  refreshBackupStats();
+  dmSay('已清空作答记录与错题本。', 'ok');
+});
+
+/* ---------- 导入 ---------- */
+function importMode(){
+  const r = document.querySelector('input[name="import-mode"]:checked');
+  return r && r.value === 'replace' ? 'replace' : 'merge';
+}
+
+/* 合并规则：逐题取并集，同一题按「最近改动」取胜，避免旧备份把新进度回退 */
+function mergeStores(current, incoming){
+  const next = SCHEMA();
+
+  next.answers = {};
+  Object.keys(current.answers).forEach(k=>{ next.answers[k] = Object.assign({}, current.answers[k]); });
+  Object.keys(incoming.answers).forEach(k=>{
+    const a = next.answers[k], b = incoming.answers[k];
+    if(!a){ next.answers[k] = Object.assign({}, b); return; }
+    const aAt = Number(a.at) || 0, bAt = Number(b.at) || 0;
+    // 时间更新的一方胜出；时间相同则合并字段（导入方补空）
+    next.answers[k] = bAt >= aAt ? Object.assign({}, a, b) : Object.assign({}, b, a);
+  });
+
+  next.wrong = {};
+  Object.keys(current.wrong).forEach(k=>{ next.wrong[k] = Object.assign({}, current.wrong[k]); });
+  Object.keys(incoming.wrong).forEach(k=>{
+    const a = next.wrong[k], b = incoming.wrong[k];
+    if(!a){ next.wrong[k] = Object.assign({}, b); return; }
+
+    const touched = w => Math.max(Number(w.at) || 0, Number(w.fixedAt) || 0);
+    const merged = {
+      count: Math.max(Number(a.count) || 1, Number(b.count) || 1),
+      firstAt: Math.min(a.firstAt || Infinity, b.firstAt || Infinity),
+      at: Math.max(Number(a.at) || 0, Number(b.at) || 0)
+    };
+    // 「是否已订正」跟随最近一次改动，避免已订正被旧备份改回未订正
+    const latest = touched(b) >= touched(a) ? b : a;
+    merged.fixed = !!latest.fixed;
+    if(merged.fixed){
+      merged.fixedAt = Math.max(Number(a.fixedAt) || 0, Number(b.fixedAt) || 0) || Date.now();
+    }
+    if(!Number.isFinite(merged.firstAt)) delete merged.firstAt;
+    next.wrong[k] = merged;
+  });
+
+  return next;
+}
+
+function applyImported(parsed, mode){
+  /* 兼容两种来源：完整备份（answers+wrong）与仅错题备份（只有 wrong + items） */
+  const incoming = normalizeStore({
+    answers: parsed.answers || {},
+    wrong: parsed.wrong || {},
+    ui: parsed.ui, mode: parsed.mode
+  });
+
+  const hasAnswers = !!parsed.answers && typeof parsed.answers === 'object';
+  const hasWrong = !!parsed.wrong && typeof parsed.wrong === 'object';
+
+  const before = {
+    a: Object.keys(store.answers).length,
+    w: Object.keys(store.wrong).length
+  };
+
+  /* 覆盖模式只替换文件里真实包含的那部分：
+   * 「仅错题本」备份没有 answers 字段，不应该顺手清空全部作答记录 */
+  let merged;
+  if(mode === 'replace'){
+    merged = SCHEMA();
+    merged.answers = hasAnswers ? incoming.answers : store.answers;
+    merged.wrong = hasWrong ? incoming.wrong : store.wrong;
+    store.answers = merged.answers;
+    store.wrong = merged.wrong;
+  } else {
+    merged = mergeStores(store, incoming);
+    store.answers = merged.answers;
+    store.wrong = merged.wrong;
+  }
+
+  /* 导入的筛选与主题：覆盖模式才应用，避免合并时打乱当前视图 */
+  if(mode === 'replace'){
+    if(parsed.mode === 'recite' || parsed.mode === 'answer') store.mode = parsed.mode;
+    if(parsed.theme === 'dark' || parsed.theme === 'light') setTheme(parsed.theme, false);
+    if(parsed.ui && typeof parsed.ui === 'object'){
+      const u = parsed.ui;
+      ['chapter','type'].forEach(k=>{ if(typeof u[k] === 'string') ui[k] = u[k]; });
+      ['onlyUnanswered','random','onlyWrong','wrongIncludeFixed'].forEach(k=>{
+        if(u[k] !== undefined) ui[k] = !!u[k];
+      });
+      if(Array.isArray(u.order) && u.order.length){
+        const valid = u.order.map(Number).filter(n=>qById(n));
+        if(valid.length) ui.order = valid;
+      }
+      if(ui.random && ui.order.length !== DATA.questions.length){
+        ui.order = DATA.questions.map(q=>q.id);
+      }
+    }
+  }
+
+  save();
+  $('btn-mode').textContent = store.mode==='recite' ? '背题模式' : '答题模式';
+  persistUiKeep();
+  syncFilterChips();
+  renderToc(); renderList();
+
+  const after = {
+    a: Object.keys(store.answers).length,
+    w: Object.keys(store.wrong).length
+  };
+  return { before, after, mode };
+}
+
+/* persistUi 会重置滚动，导入后我们不想跳回顶部 */
+function persistUiKeep(){
+  store.ui = {
+    chapter: ui.chapter, type: ui.type, query: ui.query,
+    onlyUnanswered: ui.onlyUnanswered, random: ui.random,
+    onlyWrong: ui.onlyWrong, wrongIncludeFixed: ui.wrongIncludeFixed,
+    order: ui.random ? ui.order.slice() : null
+  };
+  save();
+}
+
+function handleImportFile(file){
   if(!file) return;
+  if(file.size > 12 * 1024 * 1024){
+    dmSay('文件太大（' + (file.size/1024/1024).toFixed(1) + ' MB），这不像是进度备份。', 'err');
+    return;
+  }
   const reader = new FileReader();
   reader.onload = ()=>{
     let parsed;
     try{ parsed = JSON.parse(String(reader.result)); }
-    catch(_){ toast('导入失败：文件不是合法的 JSON'); return; }
-    const hasAnswers = parsed && parsed.answers && Object.keys(parsed.answers).length;
-    const hasWrong = parsed && parsed.wrong && Object.keys(parsed.wrong).length;
-    if(!hasAnswers && !hasWrong){ toast('导入失败：文件里没有可识别的作答记录'); return; }
-    if(!confirm('导入将覆盖当前作答记录与错题本，确定继续？')) return;
-    const merged = normalizeStore(parsed);
-    store.answers = merged.answers;
-    store.wrong = merged.wrong;
-    if(merged.mode) store.mode = merged.mode;
-    save();
-    $('btn-mode').textContent = store.mode==='recite' ? '背题模式' : '答题模式';
-    syncFilterChips();
-    renderToc(); renderList();
-    toast('已导入 ' + Object.keys(store.answers).length + ' 条作答、' + Object.keys(store.wrong).length + ' 道错题');
+    catch(_){ dmSay('导入失败：文件不是合法的 JSON。', 'err'); return; }
+
+    if(!parsed || typeof parsed !== 'object'){
+      dmSay('导入失败：文件内容不是备份格式。', 'err'); return;
+    }
+    const aN = parsed.answers && typeof parsed.answers === 'object' ? Object.keys(parsed.answers).length : 0;
+    const wN = parsed.wrong && typeof parsed.wrong === 'object' ? Object.keys(parsed.wrong).length : 0;
+    if(!aN && !wN){
+      dmSay('导入失败：文件里没有可识别的作答记录或错题。', 'err'); return;
+    }
+
+    const mode = importMode();
+    const replaceWhat = (aN && wN) ? '作答记录与错题本'
+      : aN ? '作答记录' : '错题本';
+    if(mode === 'replace'){
+      const msg = '「覆盖」会用文件里的内容替换当前的' + replaceWhat + '，确定继续？\n\n' +
+        '文件内容：作答 ' + aN + ' 条、错题 ' + wN + ' 道\n' +
+        '当前已有：作答 ' + Object.keys(store.answers).length + ' 条、错题 ' + Object.keys(store.wrong).length + ' 道';
+      if(!confirm(msg)) return;
+    }
+
+    const r = applyImported(parsed, mode);
+    const kind = parsed.app === APP_TAG + '-wrong' ? '错题本' : '进度';
+    const delta = n => (n > 0 ? ' +' + n : n < 0 ? ' ' + n : ' 不变');
+    const note = mode === 'replace'
+      ? '文件里没有的部分保持原样'
+      : '保留了原有进度，只补充文件里的内容';
+    dmSay('已' + (mode === 'replace' ? '覆盖' : '合并') + '导入' + kind + '：' +
+      '作答 ' + r.after.a + ' 条（' + delta(r.after.a - r.before.a).trim() + '），' +
+      '错题 ' + r.after.w + ' 道（' + delta(r.after.w - r.before.w).trim() + '）。' + note + '。', 'ok');
+    refreshBackupStats();
   };
-  reader.onerror = ()=> toast('导入失败：无法读取文件');
+  reader.onerror = ()=> dmSay('导入失败：无法读取文件。', 'err');
   reader.readAsText(file);
+}
+
+$('dm-drop').addEventListener('click', ()=> $('import-file').click());
+$('import-file').addEventListener('change', e=>{
+  const file = e.target.files && e.target.files[0];
+  handleImportFile(file);
   e.target.value = '';
+});
+
+/* 拖拽到弹窗或整个页面都能导入 */
+(function initDragImport(){
+  const drop = $('dm-drop');
+  let depth = 0;
+  const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  const stop = e => { e.preventDefault(); e.stopPropagation(); };
+
+  window.addEventListener('dragenter', e=>{
+    if(!hasFiles(e)) return;
+    stop(e); depth++;
+    if(!$('backup-modal').classList.contains('on')) document.body.classList.add('dragging');
+    drop.classList.add('over');
+  });
+  window.addEventListener('dragover', e=>{ if(hasFiles(e)){ stop(e); e.dataTransfer.dropEffect = 'copy'; } });
+  window.addEventListener('dragleave', e=>{
+    if(!hasFiles(e)) return;
+    stop(e); depth--;
+    if(depth <= 0){ depth = 0; document.body.classList.remove('dragging'); drop.classList.remove('over'); }
+  });
+  window.addEventListener('drop', e=>{
+    if(!hasFiles(e)) return;
+    stop(e); depth = 0;
+    document.body.classList.remove('dragging'); drop.classList.remove('over');
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if(!file) return;
+    if(!$('backup-modal').classList.contains('on')) openBackup();
+    handleImportFile(file);
+  });
+})();
+
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && $('backup-modal').classList.contains('on')) closeBackup();
 });
 
 /* ---------------- 启动 ---------------- */
@@ -1187,6 +1717,12 @@ syncFilterChips();
 renderToc();
 renderList();
 paintSaveState();
+
+/* 从知识点页的「备份 / 导入」按钮跳过来时，直接打开备份弹窗 */
+if(location.hash === '#backup'){
+  history.replaceState(null, '', location.pathname + location.search);
+  setTimeout(openBackup, 80);
+}
 
 /* 深链接：?q=42 从知识点汇总页跳过来时，定位到那道题 */
 (function jumpToQuestion(){
